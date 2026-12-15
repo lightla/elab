@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: moka-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moka
+      POSTGRES_USER: moka
+      POSTGRES_PASSWORD: moka_dev_password
+    ports:
+      - "20483:5432"
+    volumes:
+      - moka-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moka -d moka"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  moka-postgres-data:

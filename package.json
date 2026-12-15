@@ -1,0 +1,16 @@
+{
+  "name": "lab",
+  "private": true,
+  "packageManager": "pnpm@10.30.1",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "node scripts/free-dev-ports.mjs && pnpm --parallel --filter web --filter api run dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "build": "pnpm -r build",
+    "api:generate": "pnpm --filter api build && pnpm --filter api exec node dist/export-openapi.js && pnpm --filter web exec openapi-typescript ../../docs/openapi.json -o src/lib/generated/api.d.ts",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres"
+  }
+}
