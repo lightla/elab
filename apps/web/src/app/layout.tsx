@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'Lab · Next.js + NestJS', template: '%s · Lab' },
-  description: 'Thực hành Next.js và NestJS qua demo tương tác, giải thích code và bài tập nhỏ.',
+  title: { default: 'Moka · Learning Workspace', template: '%s · Moka' },
+  description: 'Bắt đầu từ project bạn muốn xây, học kiến thức cần thiết và thực hành từng bước cùng Moka.'
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

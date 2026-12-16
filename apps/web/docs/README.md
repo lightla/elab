@@ -1,10 +1,10 @@
-# Frontend Lab
+# Moka Learning Workspace
 
 Next.js App Router + React + TypeScript. Chủ đề chính là học framework; cafe là sample, không phải sản phẩm cần mở rộng.
 
 ## Bắt đầu
 
-Từ root chạy `pnpm dev`, mở http://localhost:20481. Lab public, không có đăng nhập chặn lộ trình. Sample `/sample` và bài `/learn/auth` có AuthBoundary riêng, seed `owner` / `owner`. API chạy port 20482, không cần DB.
+Từ root chạy `pnpm dev`, mở http://localhost:20481. Moka public, không có đăng nhập chặn lộ trình. Sample `/sample` và bài `/learn/auth` có AuthBoundary riêng, seed `owner` / `owner`. API chạy port 20482, không cần DB.
 
 ## Đọc code
 
@@ -21,7 +21,7 @@ Default export page được Next tìm theo tên file; component thường phả
 
 ## Các thư viện trong demo
 
-Trang `/libraries` giải thích package đang cài trong Lab. Trang `/stack` so sánh các lựa chọn cùng vai trò FE/BE/hạ tầng. Xem [hướng dẫn học theo lựa chọn](stack-options.md); không cài đồng thời tất cả alternatives.
+Trang `/libraries` giải thích package đang cài trong Moka. Trang `/stack` so sánh các lựa chọn cùng vai trò FE/BE/hạ tầng. Xem [hướng dẫn học theo lựa chọn](stack-options.md); không cài đồng thời tất cả alternatives.
 
 - RHF `useForm` quản lý form; `register` dùng với Input native, không cần Controller cho mọi trường. Zod + resolver quản lý schema/errors; TypeScript không thay validation runtime.
 - TanStack Query quản lý server state trong NotesDemo: QueryClient ổn định, query key chứa tham số, chuyển AbortSignal vào fetch, mutation thành công invalidate danh sách. Không tự viết effect fetch cho cùng dữ liệu.
@@ -31,7 +31,7 @@ Trang `/libraries` giải thích package đang cài trong Lab. Trang `/stack` so
 
 ## Sample cafe
 
-Code cafe ở `src/app/sample/` và `src/components/sample/`. Root layout Lab vẫn public; layout sample bọc AuthBoundary. `lib/sample-api.ts` thêm `/sample` trước endpoint, `lib/api.ts` xử lý HTTP chung. Staff/auth service là khả năng dùng chung; giao diện quản lý nhân viên nằm trong sample.
+Code cafe ở `src/app/sample/` và `src/components/sample/`. Root layout Moka vẫn public; layout sample bọc AuthBoundary. `lib/sample-api.ts` thêm `/sample` trước endpoint, `lib/api.ts` xử lý HTTP chung. Staff/auth service là khả năng dùng chung; giao diện quản lý nhân viên nằm trong sample.
 
 ## Quy tắc màu và accessibility
 
@@ -42,7 +42,7 @@ Code cafe ở `src/app/sample/` và `src/components/sample/`. Root layout Lab v�
 
 ## Kiểm tra
 
-[Đọc Workflow Lab từ React](workflow-lab.md): state tối thiểu, dữ liệu suy ra, không lạm dụng effect, props và bốn buổi tự sửa có tiêu chí kiểm chứng.
+[Đọc Workflow nâng cao từ React](workflow-lab.md): state tối thiểu, dữ liệu suy ra, không lạm dụng effect, props và bốn buổi tự sửa có tiêu chí kiểm chứng.
 
 `/workflows` là phòng thử lỗi độc lập: 8 kịch bản trong miền thư viện sách giả. `src/lib/workflow-simulator.ts` là engine thuần; `components/lab/workflows/workflow-simulator.tsx` chỉ chọn kịch bản và hiển thị snapshot. State React giữ lựa chọn/vị trí, không giữ bản sao dữ liệu suy ra. `useMemo` là tối ưu tính toán, không phải cơ chế bảo đảm tính đúng. Engine không có network, timer hay persistence; crash giả không chứng minh sống sót sau restart tiến trình. Đọc sâu ở `apps/api/docs/workflow-design-deep-dive.md` và kiểm tra bằng `node scripts/check-workflow-simulator.mjs` từ root.
 
@@ -55,3 +55,11 @@ node scripts/check-learning-content.mjs
 ```
 
 Kiểm tra browser: public home; form sai/đúng và reset; bộ đếm reducer; timer cleanup; routing layout giữ state; CRUD thật và HTTP 503; auth và sample. Build/lint không thay kiểm tra tương tác.
+
+Production build dùng `next build --webpack` tạm thời vì Next/Turbopack hiện lỗi CJS require ESM `magic-string` trong Tailwind CSS pipeline; webpack build đã được xác minh PASS. Có thể thử lại Turbopack khi dependency interop được cập nhật.
+
+## Learning Map
+
+`src/lib/learning-map.ts` tổ chức 52 bài theo vùng kiến thức và mục tiêu thực hành, khai báo prerequisite tối thiểu cùng bài cốt lõi/tùy chọn cho từng goal. Xem [bản đồ kiến thức](learning-map.md). Người học không cần hoàn thành mọi bài trước khi bắt đầu project; lộ trình chỉ mở phần cần cho milestone hiện tại.
+
+Home dùng `LearningDashboard` để chọn goal, xem bước kế tiếp và thu gọn catalog mặc định. Tiến độ v1 lưu trong localStorage trên trình duyệt hiện tại; chưa đồng bộ account/thiết bị. Lesson page hiển thị mục tiêu, prerequisite, demo, phần giải thích/code mở khi cần, thực hành, tự kiểm tra và nút đánh dấu hoàn thành. Dashboard tự cập nhật khi hoàn thành bài. [Build with Moka](guided-project.md) tạo roadmap theo milestone cho project mới; mỗi chặng có checklist, bài học liên quan và tiêu chí xác minh. Từ milestone mở đúng lesson kèm context quay lại; từ lesson có mục “Dùng kiến thức này trong project nào?” để mở đúng milestone.

@@ -57,7 +57,7 @@ export const webBasicsLessons: Lesson[] = [
   },
   {
     slug: 'browser-storage', title: 'Browser storage an toàn cho demo', group: 'React',
-    description: 'Tải/lưu/xóa ghi chú ngắn bằng duy nhất key Lab, có xử lý lỗi.',
+    description: 'Tải/lưu/xóa ghi chú ngắn bằng một key demo riêng, có xử lý lỗi.',
     why: 'localStorage chỉ có ở browser và có thể bị chặn hoặc hết quota. Đọc qua handler giữ HTML ban đầu nhất quán khi hydration. Storage cùng origin không phù hợp cho bí mật.',
     source: 'apps/web/src/components/lab/web-basics/browser-demo.tsx · https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage',
     code: 'const key = "moka:lab:web-basics:note:v1";\n// Chỉ trong handler có try/catch:\nconst saved = localStorage.getItem(key);\nlocalStorage.setItem(key, note);\nlocalStorage.removeItem(key); // Không clear toàn origin.',

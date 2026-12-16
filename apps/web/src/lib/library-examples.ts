@@ -4,12 +4,12 @@ export const libraryExamples: Record<string, string> = {
   Sonner: `toast.promise(saveToApi(), {
   loading: 'Đang lưu…', success: 'Đã lưu', error: 'Thất bại',
 }); // Demo trong bài mô phỏng Promise, không ghi server.`,
-  'Feature-first & queryOptions': `features/notes/notes-api.ts    // HTTP adapter
-features/notes/note-model.ts   // DTO → UI
-features/notes/note-queries.ts // Query key + queryFn`,
+  'Feature-first & queryOptions': `features/books/books-api.ts    // HTTP adapter
+features/books/book-model.ts   // DTO → UI
+features/books/book-queries.ts // Query key + queryFn`,
   'React + Next.js': `// app/hello/page.tsx → /hello
 export default function HelloPage() {
-  return <h1>Xin chào Lab</h1>;
+  return <h1>Xin chào</h1>;
 }`,
   'React Hook Form': `const { register, handleSubmit } = useForm();
 <form onSubmit={handleSubmit(onSubmit)}>
@@ -20,8 +20,8 @@ export default function HelloPage() {
 useForm({ resolver: zodResolver(schema) });
 // Schema errors → formState.errors`,
   'TanStack Query': `useQuery({
-  queryKey: ['notes'],
-  queryFn: ({ signal }) => api('/lab/notes', { signal }),
+  queryKey: ['books'],
+  queryFn: ({ signal }) => api('/books', { signal }),
 });
 // Mutation xong → invalidateQueries`,
   'Base UI + shadcn/ui': `<Button variant="outline" size="sm">Đọc code</Button>
@@ -33,17 +33,17 @@ useForm({ resolver: zodResolver(schema) });
   'Lucide + tw-animate-css': `import { Info } from 'lucide-react';
 <Info size={18} aria-hidden="true" />
 // Icon trang trí ẩn khỏi screen reader.`,
-  'NestJS + Express': `@Controller('lab')
-class LabController {
-  constructor(private readonly service: LabService) {}
-  @Get('notes') list() { return this.service.findAll(); }
+  'NestJS + Express': `@Controller('books')
+class BooksController {
+  constructor(private readonly service: BooksService) {}
+  @Get() list() { return this.service.findAll(); }
 }`,
   'Swagger + openapi-typescript': `pnpm api:generate
 // Trong frontend:
-type Note = components['schemas']['NoteDto'];`,
+type Book = components['schemas']['BookDto'];`,
   'Prisma + PostgreSQL': `pnpm db:up
 pnpm --filter api db:generate
-// Chuẩn bị cho DB; CRUD Lab hiện dùng in-memory.`,
+// Chuẩn bị cho DB; CRUD demo hiện dùng in-memory.`,
   'TypeScript, ESLint, Vitest & Oxlint': `pnpm --filter web lint
 pnpm --filter api test
 pnpm build

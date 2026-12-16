@@ -17,7 +17,7 @@ const stack = [
   { name: 'Lucide + tw-animate-css', role: 'Lucide cung cấp icon SVG; tw-animate-css đã import CSS tiện ích, không bắt buộc thêm animation vào demo.', href: 'https://lucide.dev/guide/packages/lucide-react', lesson: 'components' },
   { name: 'NestJS + Express', role: 'Controller, service, module, DI và guard. Express là HTTP adapter. Quy tắc dữ liệu và quyền được kiểm tra ở server.', href: 'https://docs.nestjs.com/', lesson: 'nestjs' },
   { name: 'Swagger + openapi-typescript', role: 'Swagger xuất hợp đồng DTO. openapi-typescript generate kiểu tĩnh; adapter fetch vẫn cần kiểm tra HTTP, type không tự validate response runtime.', href: 'https://openapi-ts.dev/introduction', lesson: 'openapi' },
-  { name: 'Prisma + PostgreSQL', role: 'Đã chuẩn bị cho bài database sau này. Lab hiện dùng repository in-memory và không kết nối Prisma khi startup; không cần Docker để học các bài hiện có.', href: 'https://www.prisma.io/docs', lesson: 'nestjs' },
+  { name: 'Prisma + PostgreSQL', role: 'Đã chuẩn bị cho bài database sau này. Moka hiện dùng repository in-memory và không kết nối Prisma khi startup; không cần Docker để học các bài hiện có.', href: 'https://www.prisma.io/docs', lesson: 'nestjs' },
   { name: 'TypeScript, ESLint, Vitest & Oxlint', role: 'Kiểm tra kiểu, lint và test. Các lớp kiểm tra bổ sung cho nhau; build xanh không chứng minh UI đúng hoặc quyền API đã đủ.', href: 'https://vitest.dev/guide/', lesson: 'api' },
 ];
 export default function LibrariesPage() {

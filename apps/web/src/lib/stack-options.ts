@@ -21,7 +21,7 @@ export const stackOptions: StackCategory[] = [
     { name: 'React Hook Form', difference: 'register cho input native; Controller cho widget controlled. Có thể gắn schema qua resolver.', href: 'https://react-hook-form.com/get-started' },
     { name: 'Formik', difference: 'Mô hình form state và helper riêng; cần học lại API, không phải thay import là tương đương.', href: 'https://formik.org/docs/overview' },
     { name: 'Ant Design Form', difference: 'Tích hợp Form.Item, rules và UI của antd; thường không cần bọc thêm một form manager cho cùng form.', href: 'https://ant.design/components/form/' },
-  ], decision: 'Lab giữ RHF. Nếu chọn antd Form thì cân nhắc dùng chính nó thay vì quản lý cùng giá trị bằng hai thư viện.', exercise: 'Form tạo/sửa có lỗi từng trường, lỗi server, pending và reset.' },
+  ], decision: 'Moka giữ RHF. Nếu chọn antd Form thì cân nhắc dùng chính nó thay vì quản lý cùng giá trị bằng hai thư viện.', exercise: 'Form tạo/sửa có lỗi từng trường, lỗi server, pending và reset.' },
   { id: 'validation', title: 'Validation runtime', purpose: 'Kiểm tra dữ liệu thật khi chương trình chạy.', lab: 'Zod ở form; API vẫn phải kiểm tra đầu vào.', same: 'Đều giúp kiểm tra dữ liệu; type TypeScript không thay runtime validation.', options: [
     { name: 'Zod', difference: 'Schema dạng hàm, suy ra type TypeScript; thuận tiện cho form và parser.', href: 'https://zod.dev/' },
     { name: 'Valibot', difference: 'Schema dạng module/pipeline; API và cách composition khác Zod.', href: 'https://valibot.dev/guides/introduction/' },
@@ -64,7 +64,7 @@ export const stackOptions: StackCategory[] = [
     { name: 'Express', difference: 'Router/middleware linh hoạt; cần tự đặt quy ước module, validation và error handling.', href: 'https://expressjs.com/' },
   ], decision: 'Framework và adapter là hai lớp: Nest có thể chạy Express hoặc Fastify. Không cần dựng ba server để học CRUD.', exercise: 'Một endpoint đi qua DTO → controller → service → repository, có test quyền và lỗi.' },
   { id: 'database', title: 'Database và ORM', purpose: 'Lưu bền vững, quan hệ, index, migration và transaction.', lab: 'PostgreSQL Docker chuẩn bị sẵn; demo vẫn in-memory.', same: 'Database lưu dữ liệu; ORM/driver là công cụ truy cập, không phải database thay thế.', options: [
-    { name: 'PostgreSQL + Prisma', difference: 'SQL có quan hệ + client/schema/migrate Prisma. Chọn cho bài CRUD quan hệ của Lab sau in-memory.', href: 'https://www.prisma.io/docs' },
+    { name: 'PostgreSQL + Prisma', difference: 'SQL có quan hệ + client/schema/migrate Prisma. Chọn cho bài CRUD quan hệ sau bước in-memory.', href: 'https://www.prisma.io/docs' },
     { name: 'PostgreSQL + Drizzle', difference: 'SQL-oriented ORM với schema/query TypeScript; API khác Prisma.', href: 'https://orm.drizzle.team/docs/overview' },
     { name: 'MySQL', difference: 'Một lựa chọn SQL khác; SQL dialect, locking và vận hành khác PostgreSQL.', href: 'https://dev.mysql.com/doc/' },
     { name: 'DynamoDB', difference: 'NoSQL theo access pattern/key/index; không phải đổi connection string từ SQL là xong.', href: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html' },
@@ -122,7 +122,7 @@ export const buildStages = [
   ['3. API local', 'Nest module/service/repository in-memory, DTO, HTTP errors và test API.', '/learn/nestjs'],
   ['4. Nối FE/BE', 'OpenAPI → chọn một generator → transport → Query cache → UI; CRUD end-to-end.', '/learn/openapi'],
   ['5. Dữ liệu bền vững', 'Một SQL database + ORM, migration/index/pagination và backup/restore; bài mở rộng, chưa có demo đầy đủ.', '/libraries'],
-  ['6. Identity và quyền', 'Một identity provider, server authorization, session expiry và tenant isolation; demo auth Lab chỉ là nền tảng.', '/learn/auth'],
+  ['6. Identity và quyền', 'Một identity provider, server authorization, session expiry và tenant isolation; demo auth hiện tại chỉ là nền tảng.', '/learn/auth'],
   ['7. Tích hợp optional', 'Chỉ thêm file/email/job/realtime/payment khi tính năng cần; mock trước provider thật. Chưa có demo tích hợp đầy đủ.', '/stack'],
   ['8. Deploy và vận hành', 'CI, Docker hoặc cloud, secrets, TLS, log/metrics/alert, rollback và kiểm soát chi phí. Đây là checklist học tiếp, không phải deployment đã hoàn thành.', '/stack'],
 ] as const;

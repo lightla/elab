@@ -8,7 +8,7 @@ import { isValidName, sum } from './testing-functions';
 
 export function TestingDemo() {
   const [wrongExpectation, setWrongExpectation] = useState(false);
-  const [name, setName] = useState('Lab');
+  const [name, setName] = useState('Moka');
   const [results, setResults] = useState<{ name: string; actual: number | boolean; expected: number | boolean }[] | null>(null);
   function run() {
     // Chạy hàm thật; cố ý đổi expectation để thấy một assertion fail có tên rõ ràng.

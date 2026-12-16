@@ -37,6 +37,14 @@ for (const lesson of lessons) {
   for (const example of lessonExamples[lesson.slug]) for (const field of ['title', 'code', 'explanation']) assert.ok(example[field]?.trim(), `${lesson.slug}: thiếu example ${field}`);
   for (const path of lesson.source.split(' · ').filter(path => path.startsWith('apps/'))) assert.ok(existsSync(resolve(root, path)), `${lesson.slug}: source không tồn tại ${path}`);
 }
+for (const field of ['description', 'exercise', 'check']) {
+  const values = lessons.map((lesson) => lesson[field].trim());
+  assert.equal(new Set(values).size, values.length, `Nội dung ${field} bị trùng lặp`);
+}
+const learningInfoUi = readFileSync(resolve(root, 'apps/web/src/components/learning/learning-info.tsx'), 'utf8');
+const codeExampleUi = readFileSync(resolve(root, 'apps/web/src/components/learning/code-example.tsx'), 'utf8');
+assert.ok(!learningInfoUi.includes('Đọc code:') && !learningInfoUi.includes('{source}'), 'Learning UI không hiển thị internal source path');
+assert.ok(!codeExampleUi.includes('Đọc bản đầy đủ:') && !codeExampleUi.includes('{source}'), 'Code example không hiển thị internal source path');
 assert.equal(reactHookGuide.length, 20);
 assert.equal(reactHookGuide.filter(hook => hook.href.startsWith('https://react.dev/reference/react/')).length, 19); // 18 hooks + API use
 for (const hook of reactHookGuide) if (hook.lesson) assert.ok(getLesson(hook.lesson), `Hook link hỏng: ${hook.name}`);
@@ -71,12 +79,12 @@ assert.deepEqual([...workflowLessons.map(item => item.scenario)].sort(), [...sce
 assert.equal(workflowLessons.length, 8);
 assert.ok(workflowFailureMatrix.length >= 7);
 for (const lesson of workflowLessons) for (const field of ['title', 'problem', 'invariant', 'naive', 'code', 'test', 'durable']) assert.ok(lesson[field]?.trim(), `Workflow thiếu ${field}`);
-console.log(`PASS: ${lessons.length} unique lessons, ${lessonSections.length} sections, examples/source paths and ${reactHookGuide.length} API guide entries.`);
+console.log(`PASS: ${lessons.length} unique lessons, ${lessonSections.length} sections, examples and ${reactHookGuide.length} API guide entries.`);
 console.log('PASS: immutable update invariants, closure, URL protocol policy, neutral tool catalog and 25 option groups.');
 if (process.argv[2]) {
   const base = new URL(process.argv[2]);
   assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(base.hostname), 'Smoke test chỉ cho local host');
-  const routes = ['/', '/react-guide', '/stack', '/libraries', '/workflows', ...lessons.map(lesson => `/learn/${lesson.slug}`)];
+  const routes = ['/', '/build', '/build?goal=fullstack-crud', '/build?goal=frontend-product', '/build?goal=fullstack-crud&step=scope', '/learn/structure?fromGoal=fullstack-crud&step=scope', '/react-guide', '/stack', '/libraries', '/workflows', ...lessons.map(lesson => `/learn/${lesson.slug}`)];
   for (let offset = 0; offset < routes.length; offset += 6) {
     await Promise.all(routes.slice(offset, offset + 6).map(async path => {
       const response = await fetch(new URL(path, base));

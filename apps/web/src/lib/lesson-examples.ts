@@ -41,7 +41,7 @@ const notes = useQuery(noteListOptions(false));`, explanation: 'Bản đầy đ�
   ],
   'url-state': [
     { title: '1. Adapter nối nuqs với App Router', code: `import { NuqsAdapter } from 'nuqs/adapters/next/app';
-<NuqsAdapter><UrlFilters /></NuqsAdapter>`, explanation: 'Lab chỉ bọc bài này. App dùng URL state ở nhiều trang có thể bọc provider tại layout chung.' },
+<NuqsAdapter><UrlFilters /></NuqsAdapter>`, explanation: 'Ví dụ chỉ bọc bài này. App dùng URL state ở nhiều trang có thể bọc provider tại layout chung.' },
     { title: '2. Đổi state sẽ đổi query string', code: `const [filters, setFilters] = useQueryStates({
   q: parseAsString.withDefault(''),
   page: parseAsInteger.withDefault(1),
@@ -58,7 +58,7 @@ const notes = useQuery(noteListOptions(false));`, explanation: 'Bản đầy đ�
 <Toaster closeButton />
 <Button onClick={() => toast.info('Đây là thông báo')}>
   Hiện thông báo
-</Button>`, explanation: 'Bản chạy dùng theme token xám xanh của Lab thay nền trắng mặc định.' },
+</Button>`, explanation: 'Bản chạy dùng theme token xám xanh của giao diện thay nền trắng mặc định.' },
     { title: '2. Promise quyết định success hoặc error', code: `const request = saveToApi(values);
 toast.promise(request, {
   loading: 'Đang lưu…', success: 'Đã lưu', error: 'Lưu thất bại',
@@ -69,7 +69,7 @@ await request;
   routing: [
     { title: '1. Một folder tạo ra một URL', code: `// src/app/hello/page.tsx → http://localhost:20481/hello
 export default function HelloPage() {
-  return <h1>Xin chào Lab</h1>;
+  return <h1>Xin chào</h1>;
 }
 
 // Component thường phải import; file page.tsx do Next tự tìm.
@@ -137,7 +137,7 @@ const [count, dispatch] = useReducer(reducer, 0);
 
   return () => clearInterval(timer); // Cleanup.
 }, [running, interval]);`, explanation: 'Đổi running/interval → dọn timer cũ rồi tạo timer mới. Unmount cũng dọn timer. Dùng updater previous để không phải đưa ticks vào dependency và tạo lại timer mỗi nhịp.' },
-    { title: '2. Khi nào không cần useEffect?', code: `const [name, setName] = useState('Lab');
+    { title: '2. Khi nào không cần useEffect?', code: `const [name, setName] = useState('Bạn');
 
 // Giá trị suy ra: tính ngay trong render.
 const greeting = 'Xin chào ' + name;
@@ -201,7 +201,7 @@ const create = useMutation({
 
 // Gọi từ handler submit, không đặt trong useEffect.
 await create.mutateAsync({ title: 'Bài mới', content: '' });`, explanation: 'Server xác nhận rồi query tải lại nguồn thật. Chưa dùng optimistic update nên không cần viết rollback. Không tự retry mutation tạo mới vì có thể ghi trùng.' },
-    { title: '3. fetch phải kiểm tra HTTP status', code: `const response = await fetch('/api/lab/notes');
+    { title: '3. fetch phải kiểm tra HTTP status', code: `const response = await fetch('/api/books');
 if (!response.ok) throw new Error('HTTP ' + response.status);
 const data = await response.json();
 
@@ -210,17 +210,17 @@ const data = await response.json();
   ],
   nestjs: [
     { title: '1. Controller nhận request, service làm việc', code: `@Public()
-@Controller('lab')
-export class LabController {
-  constructor(private readonly lab: LabService) {}
+@Controller('books')
+export class BooksController {
+  constructor(private readonly books: BooksService) {}
 
   @Post('notes')
   create(@Body() input: CreateNoteDto) {
-    return this.lab.create(input);
+    return this.books.create(input);
   }
-}`, explanation: 'POST /lab/notes đi vào create. Body đến service để kiểm tra; DTO type hoặc ApiProperty không tự validate dữ liệu runtime.' },
+}`, explanation: 'POST /books đi vào create. Body đến service để kiểm tra; DTO type hoặc ApiProperty không tự validate dữ liệu runtime.' },
     { title: '2. Service gọi repository qua DI', code: `@Injectable()
-export class LabService {
+export class BooksService {
   constructor(
     @Inject(NOTES_REPOSITORY) private readonly notes: NotesRepository,
   ) {}
@@ -231,16 +231,16 @@ export class LabService {
   }
 }`, explanation: 'Service không new repository trực tiếp. Nest inject implementation do module đăng ký; test có thể truyền repository in-memory riêng cho từng case.' },
     { title: '3. Module nối token với implementation', code: `@Module({
-  controllers: [LabController],
+  controllers: [BooksController],
   providers: [
-    LabService,
+    BooksService,
     { provide: NOTES_REPOSITORY, useClass: InMemoryNotesRepository },
   ],
 })
-export class LabModule {}`, explanation: 'Interface TypeScript biến mất khi chạy; token Symbol vẫn tồn tại để Nest tìm provider. Đây là lý do phải dùng @Inject(token) cho interface.' },
+export class BooksModule {}`, explanation: 'Interface TypeScript biến mất khi chạy; token Symbol vẫn tồn tại để Nest tìm provider. Đây là lý do phải dùng @Inject(token) cho interface.' },
   ],
   openapi: [
-    { title: '1. Mô tả response thật bằng DTO', code: `export class NoteDto {
+    { title: '1. Mô tả response thật bằng DTO', code: `export class BookDto {
   @ApiProperty() id!: string;
   @ApiProperty() title!: string;
   @ApiProperty() content!: string;
