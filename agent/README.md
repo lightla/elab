@@ -2,7 +2,7 @@
 
 App hiện là Lab học Next.js + NestJS. Theo yêu cầu mới, hoàn thiện liên tục với demo nhỏ, comment giải thích lý do và nút ⓘ; không yêu cầu người học duyệt từng bước. Cafe chỉ là sample tham khảo.
 
-Định hướng hiện tại: [Plan 004](plans/004-learning-lab.md), [Task 016](tasks/016-learning-lab.md). Các plan cafe cũ là lịch sử, không mở rộng kho/khuyến mãi hoặc nghiệp vụ quán.
+Định hướng hiện tại: [Plan 004](plans/004-learning-lab.md), [Task 020 — React/FE chuyên sâu](tasks/020-react-frontend-depth.md), [Ghi chú kiến trúc](../apps/web/docs/architecture-notes.md). Các plan cafe cũ là lịch sử, không mở rộng kho/khuyến mãi hoặc nghiệp vụ quán.
 
 ## Cấu trúc
 
@@ -23,9 +23,13 @@ agent/
 
 ## Quy tắc làm việc
 
+Kiến thức rút ra từ project tham khảo phải được diễn giải chung và ví dụ tự viết. Không đưa business rules, payload/dữ liệu, tên tài nguyên thực, endpoint, ARN/account ID, credentials hoặc cấu hình riêng vào tài liệu học. Phân biệt mô hình giáo dục với bằng chứng runtime; ưu tiên tài liệu chính thức cho semantics dịch vụ.
+
+Được giữ giải pháp/pattern kỹ thuật học từ project, không chỉ giải pháp từ tài liệu AWS. Khi giải thích, thay miền nghiệp vụ nguồn bằng một ngữ cảnh giả cụ thể và nhất quán (ví dụ thư viện sách cá nhân); không dùng ký hiệu A/B mơ hồ. Giải thích vấn đề → luồng → code minh họa → lỗi/kiểm thử → đánh đổi.
+
 Khi làm frontend, đọc `apps/web/docs/README.md`. Quy tắc màu của ứng dụng: light theme dịu, không dùng trắng tinh (`#fff`, `#ffffff`, `white`, `text-white`, `bg-white`) cho nền, chữ, button hoặc icon. Dùng các token màu đã định nghĩa trong `apps/web/src/app/globals.css`.
 
-1. Task chính hiện tại là 016. Người dùng cho phép multi-agent song song với phạm vi file không chồng nhau.
+1. Mốc 020 (React/FE) và 021 (kiến trúc) đã nghiệm thu; xem task mới nhất trước khi mở rộng tiếp. Người dùng cho phép multi-agent song song với phạm vi file không chồng nhau.
 2. Đọc task và artifact liên quan trước khi thay đổi code.
 3. Nếu có quyết định kỹ thuật mới, giải thích lý do và cập nhật artifact trước.
 4. Chia task thành các bước ngắn; sau mỗi bước phải kiểm tra kết quả.
@@ -33,6 +37,10 @@ Khi làm frontend, đọc `apps/web/docs/README.md`. Quy tắc màu của ứng 
 6. Chỉ đánh dấu hoàn thành khi ứng dụng chạy được và tiêu chí nghiệm thu được kiểm chứng.
 
 ## Trạng thái
+
+Nội dung học chỉ giữ giải pháp/công cụ trung tính; không đưa tên hệ thống, đường dẫn nội bộ hoặc báo cáo provenance vào UI, dữ liệu frontend hay tài liệu. Không thêm lời thanh minh về nguồn gốc vào bài học.
+
+Mốc mới nhất: [024 — Nội dung học trung tính](tasks/024-neutral-learning-content.md) DONE. Không hiển thị hoặc lưu provenance trong nội dung học. `/workflows` giữ model in-memory 8 cases; thiết kế production và giới hạn được tách riêng.
 
 Task dùng các trạng thái: `TODO`, `IN_PROGRESS`, `REVIEW`, `DONE`.
 

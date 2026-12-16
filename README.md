@@ -19,25 +19,35 @@ pnpm dev
 
 ## Các bài học
 
-24 bài chia thành 5 chặng:
+52 bài chia thành 8 chặng:
 
-- Bắt đầu & cấu trúc: cấu trúc Next.js + NestJS (bài đầu), TypeScript, Routing/Layout, Component/Props.
+- Cấu trúc Next.js + NestJS (bài đầu), TypeScript, server/client và hydration.
+- Nền tảng HTML/CSS/JavaScript/browser: semantic, box model, Flex/Grid, responsive, closure, immutability, event loop, storage, accessibility.
 - React cốt lõi: event/render, state/reducer, list/key, ref, context và derived state.
 - Hooks & bất đồng bộ: effect/cleanup, custom hooks, async/await và error boundary.
+- Render/concurrency: snapshot, dependency, memo/useMemo/useCallback, transition, deferred value, Suspense/use, portals/dialog và Activity.
+- Hooks nâng cao: useId, layout effect, imperative handle, external store, action state, optimistic UI, form status, effect event.
 - Form & full-stack: RHF/Zod, HTTP/CRUD, HTTP status, NestJS/DI, Swagger/generated types và auth/guard.
 - Tổ chức & công cụ: feature-first/adapter/mapper, URL state/nuqs, thông báo Sonner và kiểm thử.
 
 Mỗi bài có demo, comment lý do, code example chia nhỏ, source path và bài tự thử. `/libraries` giải thích mục đích thư viện và đọc manifest thật, không tập trung so sánh phiên bản. Bắt đầu ở `/learn/structure`: có cây thư mục, trình chọn file và luồng request từ web đến Nest.
 
+`/react-guide`: tra cứu hooks, cơ chế, giới hạn và lỗi hay gặp. `/stack`: so sánh công cụ cùng vai trò FE/BE/hạ tầng. Các alternatives là nội dung học, không tự được cài hết trong Lab. Xem [lộ trình React/FE](apps/web/docs/react-frontend-depth.md).
+
 Form: React Hook Form + Zod + resolver, Input/Field dùng chung. API demo: TanStack Query để cache/loading/error/cancellation/invalidation. UI: Tailwind v4 + shadcn/Base UI + Lucide, light theme xám xanh không trắng tinh.
 
 ## Kiểm tra và generate
+
+`/workflows`: 8 tình huống theo bước (trùng event, crash trước ACK, lease/fencing, poison message, quyền, stale event, outbox và luồng đúng). Đọc [thiết kế workflow chuyên sâu](apps/api/docs/workflow-design-deep-dive.md) để hiểu contracts, failure matrix và đánh đổi. Engine in-memory không thay thế kiểm thử DB/AWS thật.
 
 ```bash
 pnpm api:generate
 pnpm build
 pnpm --filter web lint
 pnpm --filter api test
+node scripts/check-learning-content.mjs
+node scripts/check-workflow-simulator.mjs
+pnpm check:learning # gộp hai kiểm tra nội dung + engine, không cần server
 ```
 
 `api:generate` build Nest, xuất `docs/openapi.json` từ controller/DTO rồi generate `apps/web/src/lib/generated/api.d.ts`. Không cần server dev hay DB; NotesDemo sử dụng NoteDto từ file generated, không sửa file này bằng tay.

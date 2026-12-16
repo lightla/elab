@@ -1,0 +1,28 @@
+import type { StackCategory } from './stack-options';
+export const extendedStackOptions: StackCategory[] = [
+  { id: 'drag-drop', title: 'Drag/drop và chọn file', purpose: 'Sắp xếp item và chọn file là hai nhu cầu khác nhau.', lab: 'Chưa cài DnD/upload package; bài keys/immutability làm nền tảng.', same: 'Drag-sort và file drop cùng có tương tác kéo nhưng payload, keyboard và nhiệm vụ khác nhau.', options: [
+    { name: 'dnd-kit', difference: 'Context/sensor/sortable cho sắp xếp UI, cần ID ổn định, keyboard và persist order riêng.', href: 'https://dndkit.com/' },
+    { name: 'react-dropzone', difference: 'File picker/drop zone, không tự upload hoặc scan file. Server vẫn kiểm tra quyền/size/type.', href: 'https://react-dropzone.js.org/' },
+    { name: 'Native input type=file', difference: 'Đủ cho bước chọn file đơn giản; thêm drag/drop chỉ khi UX thực sự cần.', href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file' },
+  ], decision: 'Không chọn dropzone để thay sortable, hoặc cài cả hai chỉ vì đều gọi drag/drop.', exercise: 'Viết reorder thuần theo ID rồi test bằng bàn phím; làm file picker riêng với trạng thái upload mock.' },
+  { id: 'content-editors', title: 'Rich text, Markdown và CMS', purpose: 'Soạn nội dung và quản lý nguồn nội dung tách khỏi app.', lab: 'Chưa cài editor/CMS; các bài dùng text an toàn.', same: 'Editor nhập/chỉnh nội dung; headless CMS lưu/quản lý nội dung. Hai lớp này bổ sung, không thay trực tiếp.', options: [
+    { name: 'Quill / react-quill-new', difference: 'Rich-text editor với HTML/Delta; cần policy paste/sanitize và schema lưu.', href: 'https://quilljs.com/docs/quickstart' },
+    { name: 'React MD Editor', difference: 'Soạn Markdown và preview; format lưu khác rich HTML, render vẫn cần an toàn.', href: 'https://uiwjs.github.io/react-md-editor/' },
+    { name: 'microCMS', difference: 'Headless CMS có SDK; API key và quyền truy cập phải được đặt đúng phía server/client.', href: 'https://document.microcms.io/' },
+  ], decision: 'Chọn format dữ liệu trước editor. Không làm hai editor cùng sửa một field nếu chưa có quy tắc chuyển đổi.', exercise: 'Xác định định dạng lưu, preview safe, giới hạn nội dung và test XSS payload dưới dạng text.' },
+  { id: 'date-input', title: 'Ngày giờ và input chuyên biệt', purpose: 'Chọn ngày, format số và xử lý thời gian.', lab: 'Input native; chưa cần date/number widget nâng cao.', same: 'Date utility không phải date picker; format hiển thị không phải giá trị nghiệp vụ hay validation.', options: [
+    { name: 'date-fns', difference: 'Hàm xử lý ngày theo module; vẫn cần chọn timezone/định dạng serialize.', href: 'https://date-fns.org/docs/Getting-Started' },
+    { name: 'Day.js', difference: 'API date object với plugin; khác phong cách dùng date-fns. Không mặc định giữ cả hai.', href: 'https://day.js.org/docs/en/installation/installation' },
+    { name: 'Native date/number hoặc picker', difference: 'Native đơn giản; react-day-picker/number-format cung cấp UX riêng, cần nối form/schema đúng.', href: 'https://daypicker.dev/' },
+  ], decision: 'Chọn một date utility chính; phân biệt date-only với instant UTC và locale. Không dùng format string làm dữ liệu tính toán.', exercise: 'Roundtrip ngày qua API không lệch ngày theo timezone; số có dấu phân cách vẫn parse đúng giá trị.' },
+  { id: 'observability', title: 'Observability', purpose: 'Biết lỗi và luồng thực thi sau khi app đến tay người dùng.', lab: 'Chưa cấu hình gửi telemetry ra ngoài.', same: 'Error tracking, tracing, metrics và logs liên quan nhưng không cùng vai trò; Error Boundary không phải dịch vụ monitoring.', options: [
+    { name: 'Sentry', difference: 'SDK thu lỗi/tracing và các khả năng tùy cấu hình. Cần redact PII/token, sampling và policy truyền dữ liệu.', href: 'https://docs.sentry.io/platforms/javascript/guides/nextjs/' },
+    { name: 'OpenTelemetry', difference: 'Chuẩn/tooling instrumentation và export telemetry; vẫn cần nơi thu/lưu/xem.', href: 'https://opentelemetry.io/docs/' },
+    { name: 'Structured logs + CloudWatch', difference: 'Log JSON/request ID và backend log sink; không tự thay toàn bộ frontend error tracking.', href: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html' },
+  ], decision: 'Bắt đầu với request ID/error model/log policy, rồi chọn backend quan sát; không bật replay/telemetry thật trong Lab chỉ để minh họa.', exercise: 'Một lỗi API giả có correlation ID, log không chứa password/token, UI hiện thông điệp có thể truy tìm.' },
+  { id: 'component-docs', title: 'Component workbench và tài liệu', purpose: 'Xem component độc lập và ghi quyết định/tiêu chí kiểm thử.', lab: 'Bài components + source/examples; chưa cài Storybook.', same: 'Story là trạng thái UI; spec/plan là mục tiêu; test assertion kiểm tra hành vi. Không lấy kế hoạch làm bằng chứng đã xong.', options: [
+    { name: 'Storybook', difference: 'Stories, args, theme và có thể tích hợp interaction/visual tests. Chỉ có story không có nghĩa test đã pass.', href: 'https://storybook.js.org/docs' },
+    { name: 'Route playground trong app', difference: 'Ít setup, dùng đúng provider app; cần giữ playground khỏi nghiệp vụ production.', href: 'https://react.dev/learn/thinking-in-react' },
+    { name: 'Markdown + test cạnh feature', difference: 'Ghi invariant, input/output, edge cases và link test; cần cập nhật khi source đổi.', href: 'https://testing-library.com/docs/guiding-principles/' },
+  ], decision: 'Với Lab, route demo đủ trước. Thêm Storybook khi thực sự phát triển/thử nhiều trạng thái component độc lập.', exercise: 'Mô tả Button default/loading/disabled/error bằng cùng fixture rồi đối chiếu behavior và keyboard.' },
+];

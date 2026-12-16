@@ -1,12 +1,20 @@
 import { structureExamples } from './structure-lesson';
 import { fundamentalsExamples } from './fundamentals-examples';
 import { practiceExamples } from './practice-examples';
+import { webBasicsExamples } from './web-basics-examples';
+import { renderingExamples } from './rendering-examples';
+import { advancedHooksExamples } from './advanced-hooks-examples';
+import { boundaryExamples } from './boundary-lessons';
 export type Example = { title: string; code: string; explanation: string };
 // Đoạn rút gọn để học từng ý; file source trong bài là bản chạy đầy đủ.
 export const lessonExamples: Record<string, Example[]> = {
   structure: structureExamples,
   ...fundamentalsExamples,
   ...practiceExamples,
+  ...webBasicsExamples,
+  ...renderingExamples,
+  ...advancedHooksExamples,
+  ...boundaryExamples,
   architecture: [
     { title: '1. Route mỏng, tính năng có nơi riêng', code: `// Page chỉ chọn UI.
 export default function Page() { return <NotesDemo />; }

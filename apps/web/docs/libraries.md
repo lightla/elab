@@ -127,18 +127,17 @@ pnpm --filter web build
 
 Kiểm tra schema response có mô tả DTO đầy đủ trước khi tin type generated; TS return type không bảo đảm Swagger suy luận được mọi interface/generic. Lệnh trên là hướng dẫn, audit tài liệu chưa chạy chúng. Web chưa có script test/runner riêng; không nói đã có Vitest hay Playwright ở frontend. `next build` không thay lint, test HTTP hoặc kiểm tra keyboard/browser.
 
-## 6. Liên hệ nhóm thư viện trong manifest công ty
+## 6. Công cụ tích hợp optional
 
-Theo thông tin khảo sát hai manifest công ty do người dùng cung cấp, có các nhóm Amplify/Apollo/AppSync/Stripe/Hey API/Axios và package survey private. Bảng này giải thích mục đích để đọc manifest; không xác nhận từng package thuộc repo nào hoặc đã được source sử dụng. Không đọc credentials, cấu hình tài khoản hay sao chép code công ty. Các nhóm dưới đây không phải dependency trực tiếp của Lab.
+Các công cụ dưới đây phục vụ những vai trò khác nhau. Chúng chưa phải dependency trực tiếp của Lab; chỉ bổ sung khi có bài toán phù hợp.
 
 | Nhóm | Dùng để làm gì? | Liên hệ với Lab / khi chưa cần |
 | --- | --- | --- |
 | AWS Amplify | Bộ công cụ/thư viện tích hợp frontend với khả năng backend AWS như auth, data và storage | Học ranh giới frontend/backend và phiên đăng nhập trước; Lab local chưa cần tài khoản cloud. [Amplify docs](https://docs.amplify.aws/react/). |
 | Apollo Client | Gọi GraphQL, quản lý query/mutation và cache phía client | Cùng giải quyết server state như React Query nhưng có mô hình GraphQL/cache riêng; không thêm hai cache cho cùng dữ liệu khi chưa có lý do. [Apollo docs](https://www.apollographql.com/docs/react). |
 | AWS AppSync | Dịch vụ backend quản lý GraphQL và dữ liệu/thông điệp realtime | Là dịch vụ, không đồng nghĩa một package React hoặc HTTP client. Lab dùng Nest REST để học request/service trước. [AppSync docs](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html). |
-| Stripe SDK | Tích hợp API thanh toán hoặc UI thu thập thông tin thanh toán tùy SDK frontend/backend | Không suy ra đã thanh toán thật chỉ vì có package. Lab CRUD không cần cài Stripe hay dùng tài khoản công ty. [Stripe SDKs](https://docs.stripe.com/sdks). |
+| Stripe SDK | Tích hợp API thanh toán hoặc UI thu thập thông tin thanh toán tùy SDK frontend/backend | Không suy ra đã thanh toán thật chỉ vì có package. Lab CRUD không cần cài Stripe để học CRUD. [Stripe SDKs](https://docs.stripe.com/sdks). |
 | Hey API | Generate type, SDK/client và đầu ra khác từ OpenAPI tùy plugin | Phân biệt với openapi-typescript trong Lab hiện chỉ generate type. Chỉ chọn generator phức tạp hơn khi cần đầu ra đó. [Hey API docs](https://heyapi.dev/docs/openapi/typescript/get-started). |
 | Axios | HTTP client dựa trên Promise, hỗ trợ cấu hình request/response và interceptor | Là transport, không thay cache/invalidation của React Query; Lab dùng fetch qua helper api nên chưa cần thêm. [Axios docs](https://axios-http.com/docs/intro). |
-| Package survey private | Package nội bộ; tên gọi không đủ để biết nó là UI khảo sát, domain logic hay API client | Chỉ kết luận sau khi đọc tài liệu công khai/được phép hoặc exports được cung cấp. Không đoán API, tìm token registry hoặc sao chép implementation; demo Lab dùng ví dụ độc lập. |
 
 Thứ tự bài tập: đọc route → chỉnh Button variant → thêm form RHF/Zod → đọc OpenAPI và generate type → query GET có signal → mutation và invalidation → URL filter với nuqs → phản hồi thao tác với Sonner → thử HTTP lỗi, đổi filter nhanh và đổi phiên. Mỗi bước giải thích thư viện giúp giảm phần code tự viết nào.

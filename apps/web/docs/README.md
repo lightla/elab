@@ -8,7 +8,7 @@ Từ root chạy `pnpm dev`, mở http://localhost:20481. Lab public, không có
 
 ## Đọc code
 
-1. `src/lib/lessons.ts` và `lesson-examples.ts`: gom nội dung 24 bài theo 5 chặng. `structure-lesson.ts`, `fundamentals-*`, `practice-*` giữ nhóm nội dung tách riêng.
+1. `src/lib/lessons.ts` và `lesson-examples.ts`: gom nội dung 52 bài theo 8 chặng. Các nhóm `structure`, `fundamentals`, `practice`, `web-basics`, `rendering`, `advanced-hooks`, `boundary` giữ nội dung tách riêng.
 2. `src/app/learn/[slug]/page.tsx`: Server Component chọn bài theo params.
 3. `src/app/learn/[slug]/layout.tsx`: LessonFrame giữ state layout khi route con đổi.
 4. `src/components/lab/`: từng demo Client Component nhỏ, comment lý do dùng hook.
@@ -20,6 +20,8 @@ Bài đầu `/learn/structure` giải thích cây monorepo, cấu trúc Next.js/
 Default export page được Next tìm theo tên file; component thường phải import. Root layout giữ header/sidebar. Chỉ dùng use client ở chỗ cần state/event/browser; không gọi router.push khi Link đã đủ.
 
 ## Các thư viện trong demo
+
+Trang `/libraries` giải thích package đang cài trong Lab. Trang `/stack` so sánh các lựa chọn cùng vai trò FE/BE/hạ tầng. Xem [hướng dẫn học theo lựa chọn](stack-options.md); không cài đồng thời tất cả alternatives.
 
 - RHF `useForm` quản lý form; `register` dùng với Input native, không cần Controller cho mọi trường. Zod + resolver quản lý schema/errors; TypeScript không thay validation runtime.
 - TanStack Query quản lý server state trong NotesDemo: QueryClient ổn định, query key chứa tham số, chuyển AbortSignal vào fetch, mutation thành công invalidate danh sách. Không tự viết effect fetch cho cùng dữ liệu.
@@ -40,9 +42,16 @@ Code cafe ở `src/app/sample/` và `src/components/sample/`. Root layout Lab v�
 
 ## Kiểm tra
 
+[Đọc Workflow Lab từ React](workflow-lab.md): state tối thiểu, dữ liệu suy ra, không lạm dụng effect, props và bốn buổi tự sửa có tiêu chí kiểm chứng.
+
+`/workflows` là phòng thử lỗi độc lập: 8 kịch bản trong miền thư viện sách giả. `src/lib/workflow-simulator.ts` là engine thuần; `components/lab/workflows/workflow-simulator.tsx` chỉ chọn kịch bản và hiển thị snapshot. State React giữ lựa chọn/vị trí, không giữ bản sao dữ liệu suy ra. `useMemo` là tối ưu tính toán, không phải cơ chế bảo đảm tính đúng. Engine không có network, timer hay persistence; crash giả không chứng minh sống sót sau restart tiến trình. Đọc sâu ở `apps/api/docs/workflow-design-deep-dive.md` và kiểm tra bằng `node scripts/check-workflow-simulator.mjs` từ root.
+
+[Lộ trình React/FE chuyên sâu](react-frontend-depth.md) giải thích phạm vi, cơ chế và chủ đề chưa biến thành demo production. `/react-guide` liên kết từng hook tới bài chạy được hoặc ghi rõ library-only. [Ghi chú kiến trúc](architecture-notes.md) bổ sung cách đặt boundary và kiểm thử.
+
 ```bash
 pnpm --filter web lint
 pnpm --filter web build
+node scripts/check-learning-content.mjs
 ```
 
 Kiểm tra browser: public home; form sai/đúng và reset; bộ đếm reducer; timer cleanup; routing layout giữ state; CRUD thật và HTTP 503; auth và sample. Build/lint không thay kiểm tra tương tác.

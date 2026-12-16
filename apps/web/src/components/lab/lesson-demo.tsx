@@ -12,10 +12,25 @@ import { NotificationsDemo } from './notifications-demo';
 import { AppStructureDemo } from './app-structure-demo';
 import { FundamentalsDemo } from './fundamentals/fundamentals-demo';
 import { PracticeDemo } from './practice/practice-demo';
+import { WebBasicsDemo } from './web-basics/web-basics-demo';
+import { RenderingDemo } from './rendering/rendering-demo';
+import { AdvancedHooksDemo } from './advanced-hooks/advanced-hooks-demo';
+import { ActivityDemo, HydrationDemo, FrontendSecurityDemo } from './boundaries/browser-boundaries-demo';
+import { ServerClientDemo } from './boundaries/server-client-demo';
 
 // Page vẫn là Server Component; chỉ các demo có tương tác mới là Client Component.
 export function LessonDemo({ slug }: { slug: string }) {
   switch (slug) {
+    case 'server-client': return <ServerClientDemo />;
+    case 'hydration': return <HydrationDemo />;
+    case 'activity': return <ActivityDemo />;
+    case 'frontend-security': return <FrontendSecurityDemo />;
+    case 'semantic-html': case 'css-layout': case 'responsive-css': case 'javascript-closures': case 'immutable-data': case 'event-loop': case 'browser-storage': case 'web-accessibility':
+      return <WebBasicsDemo slug={slug} />;
+    case 'render-cycle': case 'state-snapshots': case 'effect-dependencies': case 'memoization': case 'transitions': case 'deferred-value': case 'suspense': case 'portals':
+      return <RenderingDemo slug={slug} />;
+    case 'use-id': case 'layout-effect': case 'imperative-handle': case 'external-store': case 'action-state': case 'optimistic-ui': case 'form-status': case 'effect-event':
+      return <AdvancedHooksDemo slug={slug} />;
     case 'structure': return <AppStructureDemo />;
     case 'typescript': case 'events': case 'lists': case 'refs': case 'context': case 'derived-state':
       return <FundamentalsDemo slug={slug} />;

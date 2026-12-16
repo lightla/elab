@@ -8,6 +8,7 @@
     "dev:web": "pnpm --filter web dev",
     "dev:api": "pnpm --filter api dev",
     "build": "pnpm -r build",
+    "check:learning": "node scripts/check-learning-content.mjs && node scripts/check-workflow-simulator.mjs",
     "api:generate": "pnpm --filter api build && pnpm --filter api exec node dist/export-openapi.js && pnpm --filter web exec openapi-typescript ../../docs/openapi.json -o src/lib/generated/api.d.ts",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",

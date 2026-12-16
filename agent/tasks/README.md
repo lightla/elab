@@ -1,6 +1,18 @@
 # Task hiện tại
 
-- [018 — Cấu trúc app và mở rộng 24 bài](018-foundations-and-expanded-labs.md): IN_PROGRESS.
+- [024 — Nội dung học trung tính](024-neutral-learning-content.md): DONE.
+
+- [023 — Workflow chuyên sâu và mô phỏng lỗi](023-workflow-depth.md): DONE. 8 kịch bản chạy được, hướng dẫn FE/BE và nghiệm thu local.
+
+- [022 — Pattern kỹ thuật với domain giả](022-portable-solution-patterns.md): DONE. Ví dụ thư viện sách tự thiết kế, không sao chép business/source/config.
+
+- [021 — Kiến trúc và tài liệu](021-architecture-study.md): DONE.
+
+- [020 — React và frontend chuyên sâu](020-react-frontend-depth.md): DONE. 52 bài / 8 chặng, hook guide và nghiệm thu browser/build.
+
+- [019 — Bản đồ thư viện và lựa chọn full-stack](019-full-stack-options.md): DONE. 20 nhóm lựa chọn, 159 package trực tiếp, mục đích và bằng chứng, roadmap 8 chặng.
+
+- [018 — Cấu trúc app và mở rộng 24 bài](018-foundations-and-expanded-labs.md): DONE, được kế thừa/mở rộng bởi 020.
 
 - [016 — Learning Lab](016-learning-lab.md): DONE. 12 bài, cafe ở sample, demo/comment/ⓘ/code example, thư viện thực tế và nghiệm thu đầy đủ.
 - [017 — Pattern từ repo tham khảo](017-reference-patterns.md): DONE.

@@ -1,5 +1,11 @@
 # Backend Lab
 
+[Thiết kế workflow chuyên sâu](workflow-design-deep-dive.md): contracts, transition, crash matrix, lease/fencing, checkpoint, outbox, retry và kiểm thử. Demo `/workflows` giúp xem từng bước bằng model in-memory; tài liệu production không đồng nghĩa đã triển khai cloud.
+
+[Các giải pháp qua ví dụ thư viện sách cá nhân](solution-patterns.md): sáu pattern tự viết có luồng, code minh họa, lỗi/kiểm thử và đánh đổi..
+
+[Kiến thức chung về upload/import/export, S3, queue và worker](aws-file-workflows.md): Có sơ đồ luồng, lỗi thường gặp, kiểm soát truy cập và bài tập mock; không cần bật AWS/PostgreSQL.
+
 NestJS API phục vụ các bài thực hành, không cần PostgreSQL để chạy mock.
 
 ```bash

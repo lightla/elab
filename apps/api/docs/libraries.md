@@ -102,6 +102,6 @@ Root dùng pnpm workspace để quản lý hai app; lockfile giúp cài dependen
 
 `nuqs` và `sonner` là dependency frontend: đồng bộ state vào URL và phản hồi thao tác bằng toast. Chúng không thay validation, quyền hoặc HTTP status ở Nest. API phải trả lỗi rõ ràng để UI hiển thị; filter từ URL vẫn cần được kiểm tra ở server.
 
-Nhóm thư viện trong hai manifest công ty được người dùng nêu có vai trò khác nhau: Amplify tích hợp khả năng AWS; AppSync là dịch vụ GraphQL/realtime; Apollo quản lý GraphQL client/cache; Stripe tích hợp thanh toán; Hey API generate đầu ra từ OpenAPI; Axios gửi HTTP. Chúng không phải dependency backend Lab. Xem [bảng mục đích và nguồn chính thức](../../web/docs/libraries.md#6-liên-hệ-nhóm-thư-viện-trong-manifest-công-ty). Package survey private chưa có mô tả API được cung cấp nên không suy đoán chức năng hoặc đọc credentials/code công ty.
+Amplify tích hợp AWS; AppSync phục vụ GraphQL/realtime; Apollo quản lý GraphQL client/cache; Stripe tích hợp thanh toán; Hey API sinh client từ OpenAPI; Axios gửi HTTP. Đây là các công cụ optional. Xem [mục đích và tài liệu chính thức](../../web/docs/libraries.md#6-công-cụ-tích-hợp-optional).
 
 Bài tập nên đi theo thứ tự controller/service/DI → HTTP lỗi và quyền → Swagger/type generation → test service và HTTP → database tùy chọn. Khi giới thiệu thư viện mới, ghi rõ nó thay phần tự viết nào, kiểm tra gì khi lỗi và khi nào chưa cần dùng.
