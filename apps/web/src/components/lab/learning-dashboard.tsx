@@ -7,7 +7,7 @@ import { LibraryPlayground } from '@/components/lab/libraries/library-playground
 const SELECT_EXPERIMENT_EVENT = 'moka:select-lib-experiment';
 
 type InteractiveStep = {
-  id: 'layout' | 'rhf' | 'query';
+  id: 'layout' | 'rhf' | 'query' | 's3-upload';
   title: string;
   description: string;
 };
@@ -54,14 +54,13 @@ export function LearningDashboard() {
           Học làm một trang web hoàn chỉnh, từng bước một
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-          Bắt đầu từ khung trang (Header, Sidebar, Body, Footer), gắn nút và
-          form, gọi API, rồi kết nối backend. Chọn từng bước bên dưới để xem ví
-          dụ và thử ngay.
+          Đi từ khung trang, form, gọi API, kết nối backend đến hạ tầng Cloud
+          &amp; AWS qua 5 bước ngắn gọn bên dưới.
         </p>
       </section>
 
-      <section aria-label="Tổng quan 4 bước làm web">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Tổng quan 5 bước làm web">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {interactiveSteps.map((step) => (
             <button
               key={step.id}
@@ -87,6 +86,18 @@ export function LearningDashboard() {
             </span>
             <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">
               Tạo API NestJS, xuất type Swagger và lưu PostgreSQL.
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => selectStep('s3-upload')}
+            className="rounded-xl border bg-card p-4 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            <span className="block font-semibold text-foreground">
+              Bước 5 · Cloud &amp; AWS
+            </span>
+            <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">
+              Upload S3, bảo vệ 3 lớp, CQRS/Queue, IaC và giám sát.
             </span>
           </button>
         </div>

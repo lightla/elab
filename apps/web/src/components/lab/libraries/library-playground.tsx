@@ -12,6 +12,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { libraryExamples } from '@/lib/library-examples';
 import {
+  AsyncBatchJobExperiment,
+  AuthGuardPipelineExperiment,
+  CqrsRealtimeExperiment,
+  OpenApiContractExperiment,
+  PresignedUploadExperiment,
+} from './cloud-aws-labs';
+import {
   NuqsExperiment,
   SonnerExperiment,
   TanStackQueryExperiment,
@@ -26,8 +33,14 @@ import {
 
 const SELECT_EXPERIMENT_EVENT = 'moka:select-lib-experiment';
 
-type ExperimentGroup = 'step-ui' | 'step-form' | 'step-api';
-type ExperimentPurpose = 'ui' | 'form' | 'api' | 'url' | 'notification';
+type ExperimentGroup = 'step-ui' | 'step-form' | 'step-api' | 'step-cloud';
+type ExperimentPurpose =
+  | 'ui'
+  | 'form'
+  | 'api'
+  | 'url'
+  | 'notification'
+  | 'cloud';
 type PurposeFilter = 'all' | ExperimentPurpose;
 
 interface ExperimentDefinition {
@@ -53,6 +66,7 @@ const PURPOSE_FILTERS: readonly { id: PurposeFilter; label: string }[] = [
   { id: 'api', label: 'API & Cache' },
   { id: 'url', label: 'URL Filter' },
   { id: 'notification', label: 'Notification / Toast' },
+  { id: 'cloud', label: 'Cloud & AWS' },
 ];
 
 const EXPERIMENTS: readonly ExperimentDefinition[] = [
@@ -215,6 +229,126 @@ const EXPERIMENTS: readonly ExperimentDefinition[] = [
     quickTry: 'Bấm các nút để xem thông báo tự chuyển trạng thái.',
     render: () => <SonnerExperiment />,
   },
+  {
+    id: 's3-upload',
+    group: 'step-cloud',
+    purpose: 'cloud',
+    keywords: ['s3', 'upload', 'presigned', 'file', 'storage', 'aws', 'cloud'],
+    nextStep: {
+      targetId: 'auth-guard',
+      label: 'Upload an toàn → Bảo vệ đa tầng (Middleware + Guard)',
+    },
+    label: 'S3 Presigned Upload',
+    exampleKey: 'S3 Presigned Upload',
+    summary:
+      'Browser đẩy file thẳng lên S3 bằng URL tạm có chữ ký, không làm nghẽn RAM API.',
+    lesson: 'api',
+    lessonLabel: 'Bài: HTTP & CRUD',
+    docsHref:
+      'https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html',
+    quickTry:
+      'Chọn 250 MB rồi bấm Chạy thử Upload để so sánh với cách đẩy qua RAM server.',
+    render: () => <PresignedUploadExperiment />,
+  },
+  {
+    id: 'auth-guard',
+    group: 'step-cloud',
+    purpose: 'cloud',
+    keywords: [
+      'auth',
+      'middleware',
+      'guard',
+      'jwt',
+      'refresh',
+      'tenant',
+      'ip',
+      'aws',
+      'cloud',
+    ],
+    nextStep: {
+      targetId: 'cqrs-realtime',
+      label: 'Qua cổng bảo vệ → Tách Ghi/Đọc & Realtime (CQRS)',
+    },
+    label: 'Middleware + Guard',
+    exampleKey: 'Middleware + Guard (Auth & Tenant)',
+    summary:
+      'Bảo vệ request 3 lớp: Edge Middleware, Client Token Refresh và NestJS Guard.',
+    lesson: 'auth',
+    lessonLabel: 'Bài: Auth, Cookie & Guard',
+    docsHref: 'https://docs.nestjs.com/guards',
+    quickTry:
+      'Bật/tắt các điều kiện Cookie, Refresh, Tenant, IP rồi bấm Gửi Request.',
+    render: () => <AuthGuardPipelineExperiment />,
+  },
+  {
+    id: 'cqrs-realtime',
+    group: 'step-cloud',
+    purpose: 'cloud',
+    keywords: [
+      'cqrs',
+      'sqs',
+      'queue',
+      'realtime',
+      'websocket',
+      'sse',
+      'depcruise',
+      'aws',
+      'cloud',
+    ],
+    label: 'CQRS + Realtime',
+    exampleKey: 'CQRS + Queue + Realtime',
+    summary:
+      'Tách luồng Ghi/Đọc qua Queue, đẩy kết quả realtime về UI và khóa ranh giới code.',
+    lesson: 'architecture',
+    lessonLabel: 'Bài: Feature-first & Adapter',
+    docsHref: 'https://docs.nestjs.com/recipes/cqrs',
+    quickTry:
+      'Bấm Gửi lệnh Ghi (Command) và thử bật nút vi phạm ranh giới Prisma.',
+    render: () => <CqrsRealtimeExperiment />,
+  },
+  {
+    id: 'openapi-contract',
+    group: 'step-cloud',
+    purpose: 'cloud',
+    keywords: ['swagger', 'openapi', 'typescript', 'dto', 'contract', 'api'],
+    label: 'OpenAPI Contract',
+    exampleKey: 'Swagger + openapi-typescript',
+    summary:
+      'Sinh TypeScript type tự động từ Swagger để Frontend và Backend luôn khớp dữ liệu.',
+    lesson: 'openapi',
+    lessonLabel: 'Bài: Swagger & Type Generation',
+    docsHref: 'https://openapi-ts.dev/introduction',
+    quickTry:
+      'Bấm đổi field ở Backend để xem TypeScript bắt lệch ngay lúc code.',
+    render: () => <OpenApiContractExperiment />,
+  },
+  {
+    id: 'async-job',
+    group: 'step-cloud',
+    purpose: 'cloud',
+    keywords: [
+      'csv',
+      'excel',
+      'import',
+      'export',
+      'batch',
+      '202',
+      'chunk',
+      'worker',
+      'cloud',
+    ],
+    label: 'Async Batch Job (202)',
+    exampleKey: 'Async Batch Import / Export (202 Job)',
+    summary:
+      'Xử lý file lớn chạy nền bằng 202 Job ID, chia nhỏ chunk và báo lỗi từng dòng.',
+    lesson: 'async-await',
+    lessonLabel: 'Bài: Async / Await & Parallel Work',
+    docsHref:
+      'https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html',
+    quickTry:
+      'Bấm Chạy Import 500 dòng để xem luồng 202 Job và kết quả Partial Success.',
+    render: () => <AsyncBatchJobExperiment />,
+  },
 ];
 
 const EXPERIMENT_GROUPS: readonly {
@@ -236,6 +370,11 @@ const EXPERIMENT_GROUPS: readonly {
     id: 'step-api',
     label: 'Bước 3 · API, URL & Thông báo',
     items: EXPERIMENTS.filter((item) => item.group === 'step-api'),
+  },
+  {
+    id: 'step-cloud',
+    label: 'Bước 4 · Cloud & AWS',
+    items: EXPERIMENTS.filter((item) => item.group === 'step-cloud'),
   },
 ];
 

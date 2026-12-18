@@ -106,6 +106,7 @@ const nonBrowserStack: readonly StackItem[] = [
     href: 'https://openapi-ts.dev/introduction',
     lesson: 'openapi',
     lessonLabel: 'Bài: Swagger & Type Generation',
+    experimentId: 'openapi-contract',
   },
   {
     name: 'Prisma + PostgreSQL',
@@ -120,6 +121,69 @@ const nonBrowserStack: readonly StackItem[] = [
     href: 'https://vitest.dev/guide/',
     lesson: 'testing',
     lessonLabel: 'Bài: Testing & Assertions',
+  },
+];
+
+const cloudAwsStack: readonly StackItem[] = [
+  {
+    name: 'S3 Presigned Upload',
+    role: 'Cấp URL tạm có chữ ký để trình duyệt PUT file thẳng lên Object Storage, không qua RAM API.',
+    href: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html',
+    lesson: 'api',
+    lessonLabel: 'Bài: HTTP & CRUD',
+    experimentId: 's3-upload',
+  },
+  {
+    name: 'Middleware + Guard (Auth & Tenant)',
+    role: 'Bảo vệ request 3 lớp từ Edge Middleware, Interceptor gắn token đến NestJS Guard kiểm tra tenant và IP.',
+    href: 'https://docs.nestjs.com/guards',
+    lesson: 'auth',
+    lessonLabel: 'Bài: Auth, Cookie & Guard',
+    experimentId: 'auth-guard',
+  },
+  {
+    name: 'CQRS + Queue + Realtime',
+    role: 'Tách luồng Ghi/Đọc qua hàng đợi SQS, đồng bộ Read Model và đẩy cập nhật realtime về UI.',
+    href: 'https://docs.nestjs.com/recipes/cqrs',
+    lesson: 'architecture',
+    lessonLabel: 'Bài: Feature-first & Adapter',
+    experimentId: 'cqrs-realtime',
+  },
+  {
+    name: 'Async Batch Job (202)',
+    role: 'Trả về 202 Job ID cho file lớn, chia nhỏ chunk chạy nền và báo lỗi chi tiết từng dòng.',
+    href: 'https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html',
+    lesson: 'async-await',
+    lessonLabel: 'Bài: Async / Await & Parallel Work',
+    experimentId: 'async-job',
+  },
+  {
+    name: 'AWS CDK + LocalStack (IaC)',
+    role: 'Khai báo API Gateway, S3, SQS, Cognito bằng TypeScript và chạy giả lập local qua Docker.',
+    href: 'https://docs.aws.amazon.com/cdk/v2/guide/home.html',
+    lesson: 'structure',
+    lessonLabel: 'Bài: Cấu trúc Next.js + NestJS',
+  },
+  {
+    name: 'Healthcheck, Log & WAF',
+    role: 'Giám sát tình trạng service bằng /health, ghi JSON log có cấu trúc và chặn spam với WAF/Throttle.',
+    href: 'https://docs.nestjs.com/recipes/terminus',
+    lesson: 'http-status',
+    lessonLabel: 'Bài: HTTP Status & Response Body',
+  },
+  {
+    name: 'Public Token & HMAC Rotation',
+    role: 'Bảo vệ link công khai bằng POST body + no-store, ký HMAC với timingSafeEqual và xoay vòng key có grace window.',
+    href: 'https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b',
+    lesson: 'frontend-security',
+    lessonLabel: 'Bài: Frontend Security Basics',
+  },
+  {
+    name: 'Raw-Body Webhook & Origin Hardening',
+    role: 'Xác thực webhook bằng raw bytes, chống xử lý trùng eventId và khóa API bằng X-Origin-Verify từ CloudFront.',
+    href: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html',
+    lesson: 'http-status',
+    lessonLabel: 'Bài: HTTP Status & Response Body',
   },
 ];
 
@@ -212,6 +276,25 @@ export function LibraryDirectory() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {nonBrowserStack.map((item) => (
+            <LibraryCard key={item.name} item={item} />
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="cloud-aws-step"
+        aria-labelledby="cloud-aws-stack-heading"
+        className="scroll-mt-6 space-y-4"
+      >
+        <h2
+          id="cloud-aws-stack-heading"
+          className="text-lg font-semibold text-foreground"
+        >
+          Danh sách Cloud, AWS &amp; Production Core (8 năng lực cốt lõi)
+        </h2>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {cloudAwsStack.map((item) => (
             <LibraryCard key={item.name} item={item} />
           ))}
         </div>
