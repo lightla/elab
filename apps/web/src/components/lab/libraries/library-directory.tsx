@@ -185,6 +185,27 @@ const cloudAwsStack: readonly StackItem[] = [
     lesson: 'http-status',
     lessonLabel: 'Bài: HTTP Status & Response Body',
   },
+  {
+    name: 'JIT Auth Migration & Identity Lifecycle',
+    role: 'Chuyển user từ hệ thống cũ sang Cognito ngay lúc đăng nhập bằng timingSafeEqual và rollback an toàn nếu lỗi.',
+    href: 'https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html',
+    lesson: 'auth',
+    lessonLabel: 'Bài: Auth, Cookie & Guard',
+  },
+  {
+    name: 'Edge Routing & Cookie Cleanup',
+    role: 'Phân luồng theo x-forwarded-host sau proxy, tách route group có AuthGuard và xóa sạch cookie khi đăng xuất.',
+    href: 'https://nextjs.org/docs/app/building-your-application/routing/middleware',
+    lesson: 'routing',
+    lessonLabel: 'Bài: Routing & Layout',
+  },
+  {
+    name: 'CI/CD OIDC & Architecture Gate',
+    role: 'Deploy qua OIDC không lưu secret cứng, kết hợp Trivy/npm audit và depcruise/ast-grep chặn lỗi trước khi merge.',
+    href: 'https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services',
+    lesson: 'testing',
+    lessonLabel: 'Bài: Testing & Assertions',
+  },
 ];
 
 function LibraryCard({ item }: { item: StackItem }) {
@@ -290,7 +311,7 @@ export function LibraryDirectory() {
           id="cloud-aws-stack-heading"
           className="text-lg font-semibold text-foreground"
         >
-          Danh sách Cloud, AWS &amp; Production Core (8 năng lực cốt lõi)
+          Danh sách Cloud, AWS &amp; Production Core (11 năng lực cốt lõi)
         </h2>
 
         <div className="grid gap-4 md:grid-cols-2">

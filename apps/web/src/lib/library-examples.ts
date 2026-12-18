@@ -72,4 +72,11 @@ const ok = crypto.timingSafeEqual(expectedSig, actualSig);
   'Raw-Body Webhook & Origin Hardening': `// Verify chữ ký trên rawBuffer (không dùng JSON đã parse), chống trùng bằng eventId
 const valid = verifyHmac(rawBodyBuffer, headerSig);
 // CloudFront gắn X-Origin-Verify + WAF trước API Gateway để chặn gọi thẳng.`,
+  'JIT Auth Migration & Identity Lifecycle': `// Lần login đầu: verify hash cũ bằng timingSafeEqual -> tạo user trên Cognito (lỗi thì rollback)
+if (crypto.timingSafeEqual(oldHash, inputHash)) await provisionUserAndRollbackOnFail(dto);`,
+  'Edge Routing & Cookie Cleanup': `// Middleware đọc x-forwarded-host khi chạy sau proxy; logout xóa cả cookie Secure & non-Secure
+res.cookies.set(name, '', { maxAge: 0, path: '/', secure: isHttps });`,
+  'CI/CD OIDC & Architecture Gate': `# GitHub/GitLab OIDC lấy credential tạm từ AWS (không lưu AWS_SECRET_ACCESS_KEY cứng)
+permissions: { id-token: write, contents: read }
+# Chạy depcruise + ast-grep + Trivy trước khi build & deploy.`,
 };
