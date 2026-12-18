@@ -7,12 +7,12 @@ import { BookOpen, Compass, FlaskConical, Layers3, Search, Sparkles, Hammer } fr
 export function SiteSidebar() {
   const pathname = usePathname();
   const mainLinks = [
-    { href: '/', title: 'Tổng quan', icon: Compass },
-    { href: '/#choose-goal', title: 'Chọn mục tiêu', icon: FlaskConical },
+    { href: '/', title: 'Tổng quan 4 bước', icon: Compass },
+    { href: '/#web-steps', title: 'Thử nghiệm từng bước', icon: FlaskConical },
+    { href: '/libraries', title: 'Thư viện & Backend', icon: BookOpen },
     { href: '/studio', title: 'Project Studio', icon: Sparkles },
     { href: '/build', title: 'Build theo bước', icon: Hammer },
-    { href: '/#continue-learning', title: 'Lộ trình đang học', icon: BookOpen },
-    { href: '/#knowledge-map', title: 'Bản đồ kiến thức', icon: Layers3 },
+    { href: '/#knowledge-map', title: 'Mục lục 52 bài', icon: Layers3 },
   ];
   const referenceLinks = [
     { href: '/react-guide', title: 'React & Hooks' },
