@@ -780,6 +780,257 @@
           "lab"
         ]
       }
+    },
+    "/learning/projects": {
+      "get": {
+        "operationId": "LearningProjectsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "learning-projects"
+        ]
+      },
+      "post": {
+        "operationId": "LearningProjectsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "schemaVersion",
+                  "project",
+                  "requirements",
+                  "architecture"
+                ],
+                "properties": {
+                  "schemaVersion": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2
+                    ]
+                  },
+                  "project": {
+                    "type": "object"
+                  },
+                  "requirements": {
+                    "type": "object"
+                  },
+                  "architecture": {
+                    "type": "object"
+                  },
+                  "acceptanceCriteria": {
+                    "type": "array"
+                  },
+                  "milestones": {
+                    "type": "array"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "learning-projects"
+        ]
+      }
+    },
+    "/learning/projects/{id}": {
+      "get": {
+        "operationId": "LearningProjectsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "learning-projects"
+        ]
+      },
+      "put": {
+        "operationId": "LearningProjectsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "revision",
+                  "blueprint"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "blueprint": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "learning-projects"
+        ]
+      },
+      "delete": {
+        "operationId": "LearningProjectsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "learning-projects"
+        ]
+      }
+    },
+    "/learning/projects/{id}/session": {
+      "get": {
+        "operationId": "LearningProjectsController_getSession",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "learning-projects"
+        ]
+      },
+      "put": {
+        "operationId": "LearningProjectsController_putSession",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "revision",
+                  "payload"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "0 creates the first session revision"
+                  },
+                  "payload": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "learning-projects"
+        ]
+      }
     }
   },
   "info": {
@@ -804,11 +1055,11 @@
         "properties": {
           "username": {
             "type": "string",
-            "example": "owner"
+            "example": "your-username"
           },
           "password": {
             "type": "string",
-            "example": "owner"
+            "example": "use-a-secret-password"
           }
         },
         "required": [

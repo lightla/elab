@@ -1,35 +1,62 @@
-import { ConflictException, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
+import { createFakePrisma, seedFakeOwner } from '../testing/fake-prisma.js';
+import type { PrismaService } from '../prisma/prisma.service.js';
 
-describe('Phiên và tài khoản', () => {
-  let auth: AuthService;
-  beforeEach(() => { auth = new AuthService(); });
-  it('trả thông tin công khai, đăng xuất thu hồi token', () => {
-    const session = auth.login('owner', 'owner', 'test');
-    expect(auth.authenticate(session.token).role).toBe('owner');
-    expect(session.user).not.toHaveProperty('hash');
-    expect(auth.list()[0]).not.toHaveProperty('salt');
-    auth.logout(session.token);
-    expect(() => auth.authenticate(session.token)).toThrow(UnauthorizedException);
+describe('Durable account sessions', () => {
+  it('stores only a token hash and survives AuthService recreation', async () => {
+    const db = createFakePrisma(); seedFakeOwner(db);
+    const firstProcess = new AuthService(db as unknown as PrismaService);
+    const session = await firstProcess.login('owner', 'owner-password', 'test');
+    expect(session.user.role).toBe('owner');
+    expect([...db.sessions.values()][0].tokenHash).not.toBe(session.token);
+    expect([...db.sessions.values()][0]).not.toHaveProperty('token');
+    const restartedProcess = new AuthService(db as unknown as PrismaService);
+    expect((await restartedProcess.authenticate(session.token)).id).toBe(session.user.id);
+    await restartedProcess.logout(session.token);
+    await expect(restartedProcess.authenticate(session.token)).rejects.toThrow(UnauthorizedException);
   });
-  it('đổi quyền và khóa thu hồi phiên hiện có', () => {
-    const user = auth.create({ name: 'Nhân viên', username: 'test-staff', password: 'test-password', role: 'staff' });
-    const session = auth.login('test-staff', 'test-password', 'test');
-    auth.update(user.id, { role: 'cashier' });
-    expect(() => auth.authenticate(session.token)).toThrow(UnauthorizedException);
-    const next = auth.login('test-staff', 'test-password', 'test');
+
+  it('revokes active sessions when role or account active state changes', async () => {
+    const db = createFakePrisma(); seedFakeOwner(db);
+    const auth = new AuthService(db as unknown as PrismaService);
+    const user = await auth.create({ name: 'Nhân viên', username: 'test-staff', password: 'test-password', role: 'staff' });
+    const session = await auth.login('test-staff', 'test-password', 'test');
+    await auth.update(user.id, { role: 'cashier' });
+    await expect(auth.authenticate(session.token)).rejects.toThrow(UnauthorizedException);
+    const next = await auth.login('test-staff', 'test-password', 'test');
     expect(next.user.role).toBe('cashier');
-    auth.update(user.id, { active: false });
-    expect(() => auth.authenticate(next.token)).toThrow(UnauthorizedException);
-    expect(() => auth.login('test-staff', 'test-password', 'test')).toThrow(UnauthorizedException);
+    await auth.update(user.id, { active: false });
+    await expect(auth.authenticate(next.token)).rejects.toThrow(UnauthorizedException);
+    await expect(auth.login('test-staff', 'test-password', 'test')).rejects.toThrow(UnauthorizedException);
   });
-  it('không khóa hoặc hạ quyền owner cuối cùng', () => {
-    const owner = auth.list()[0];
-    expect(() => auth.update(owner.id, { active: false })).toThrow(ConflictException);
-    expect(() => auth.update(owner.id, { role: 'staff' })).toThrow(ConflictException);
+
+  it('rejects an expired durable session', async () => {
+    const db = createFakePrisma(); seedFakeOwner(db);
+    const auth = new AuthService(db as unknown as PrismaService);
+    const session = await auth.login('owner', 'owner-password', 'test');
+    const stored = [...db.sessions.values()][0];
+    stored.expiresAt = new Date(0);
+    await expect(auth.authenticate(session.token)).rejects.toThrow(UnauthorizedException);
   });
-  it('mật khẩu sai và token giả không được chấp nhận', () => {
-    expect(() => auth.login('owner', 'wrong', 'test')).toThrow(UnauthorizedException);
-    expect(() => auth.authenticate('fake')).toThrow(UnauthorizedException);
+
+  it('keeps at least one active owner', async () => {
+    const db = createFakePrisma(); const owner = seedFakeOwner(db);
+    const auth = new AuthService(db as unknown as PrismaService);
+    await expect(auth.update(owner.id, { active: false })).rejects.toThrow(ConflictException);
+    await expect(auth.update(owner.id, { role: 'staff' })).rejects.toThrow(ConflictException);
+  });
+
+  it('returns not found for malformed account IDs', async () => {
+    const db = createFakePrisma(); seedFakeOwner(db);
+    const auth = new AuthService(db as unknown as PrismaService);
+    await expect(auth.update('not-a-uuid', { active: false })).rejects.toThrow(NotFoundException);
+  });
+
+  it('rejects invalid credentials and unknown tokens', async () => {
+    const db = createFakePrisma(); seedFakeOwner(db);
+    const auth = new AuthService(db as unknown as PrismaService);
+    await expect(auth.login('owner', 'wrong', 'test')).rejects.toThrow(UnauthorizedException);
+    await expect(auth.authenticate('fake')).rejects.toThrow(UnauthorizedException);
   });
 });

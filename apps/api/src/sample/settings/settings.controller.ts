@@ -11,7 +11,14 @@ export class SettingsInput {
 @Controller('sample/settings')
 export class SettingsController {
   private settings: SettingsInput = { name: 'Lab Cafe', address: '', phone: '', receiptNote: 'Cảm ơn bạn đã ghé Lab!' };
-  @Get() get() { return { ...this.settings }; }
+  @Get() get() {
+    return {
+      name: this.settings.name,
+      address: this.settings.address,
+      phone: this.settings.phone,
+      receiptNote: this.settings.receiptNote,
+    };
+  }
   @Roles('owner', 'manager') @Patch()
   update(@Body() input: SettingsInput) {
     // Chỉ nhận trường đã định nghĩa; không Object.assign trực tiếp body vào cấu hình.

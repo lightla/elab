@@ -2,13 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Compass, FlaskConical, Layers3, Search } from 'lucide-react';
+import { BookOpen, Compass, FlaskConical, Layers3, Search, Sparkles, Hammer } from 'lucide-react';
 
 export function SiteSidebar() {
   const pathname = usePathname();
   const mainLinks = [
     { href: '/', title: 'Tổng quan', icon: Compass },
     { href: '/#choose-goal', title: 'Chọn mục tiêu', icon: FlaskConical },
+    { href: '/studio', title: 'Project Studio', icon: Sparkles },
+    { href: '/build', title: 'Build theo bước', icon: Hammer },
     { href: '/#continue-learning', title: 'Lộ trình đang học', icon: BookOpen },
     { href: '/#knowledge-map', title: 'Bản đồ kiến thức', icon: Layers3 },
   ];
@@ -28,7 +30,7 @@ export function SiteSidebar() {
       <nav aria-label="Điều hướng chính" className="space-y-1">
         {mainLinks.map(({ href, title, icon: Icon }) => {
           const isHome = href === '/';
-          const active = isHome && pathname === '/';
+          const active = isHome ? pathname === '/' : !href.includes('#') && pathname.startsWith(href);
           return (
             <Link key={href} href={href} aria-current={active && isHome ? 'page' : undefined}
               className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors ${active ? 'bg-primary font-medium text-primary-foreground' : 'text-foreground hover:bg-muted'}`}>

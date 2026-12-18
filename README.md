@@ -15,7 +15,7 @@ pnpm dev
 - Nest Swagger: http://localhost:20482/docs
 - OpenAPI: http://localhost:20482/docs-json
 - `pnpm dev` giải phóng port 20481/20482 trước khi chạy. Chạy riêng: `pnpm dev:web`, `pnpm dev:api`.
-- Backend mock không cần PostgreSQL. Dữ liệu ghi chú, sample và session reset khi API restart.
+- Lab notes và dữ liệu sample vẫn là mock in-memory, reset khi API restart. Account/AuthSession và LearningProject persistence dùng PostgreSQL; xem [runbook](apps/api/docs/project-persistence.md).
 
 ## Các bài học
 
@@ -68,11 +68,11 @@ apps/api/src/
   lab/                          # Notes CRUD, DI, DTO và test
   auth/                         # Session và role guard
   sample/                       # Menu, bàn/order/thanh toán, cấu hình
-  prisma/                       # Adapter DB chuẩn bị sẵn, không nối startup
+  prisma/                       # Prisma schema, migrations và durable persistence
 ```
 
-Sample cafe: http://localhost:20481/sample. Tài khoản học tập `owner` / `owner`. Bài auth dùng cùng hệ thống session, cookie HttpOnly 8 giờ. Môi trường học local, không phải cấu hình triển khai production.
+Sample cafe: http://localhost:20481/sample. Tài khoản không còn được seed mặc định. Sau khi cấu hình `DATABASE_URL` và chạy migration (`pnpm --filter api db:migrate:deploy`), tạo owner development bằng `BOOTSTRAP_OWNER_USERNAME=owner BOOTSTRAP_OWNER_PASSWORD='<password-12-chars-or-more>' pnpm --filter api db:seed:owner`. Seed bị vô hiệu hóa trong production và không ghi đè tài khoản có sẵn. Auth dùng cookie HttpOnly 8 giờ.
 
-PostgreSQL tùy chọn: `pnpm db:up`, `pnpm db:down`, `pnpm db:logs`, port 20483. Tên container/database/volume `moka` cũ được giữ tương thích để không thay đổi dữ liệu hiện có. Tên app/package đã là Lab; thư mục checkout trên máy vẫn ở đường dẫn cũ.
+PostgreSQL: `pnpm db:up`, `pnpm db:down`, `pnpm db:logs`, port 20483. Prisma migration, seed owner và project persistence được mô tả trong [API persistence runbook](apps/api/docs/project-persistence.md). Tên container/database/volume `moka` cũ được giữ tương thích. Tên app/package đã là Lab; thư mục checkout trên máy vẫn ở đường dẫn cũ.
 
 Tài liệu: [frontend](apps/web/docs/README.md), [thư viện frontend](apps/web/docs/libraries.md), [thư viện backend](apps/api/docs/libraries.md), [agent entrypoint](agent/README.md). Tài liệu cafe cũ nằm trong `docs/archive/`.

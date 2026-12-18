@@ -7,4 +7,69 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Thêm model nghiệp vụ sau khi chốt Spec của từng Task.
+model Account {
+  id              String                   @id @default(uuid()) @db.Uuid
+  username        String                   @unique @db.VarChar(40)
+  name            String                   @db.VarChar(100)
+  role            String                   @default("staff") @db.VarChar(16)
+  active          Boolean                  @default(true)
+  passwordSalt    String                   @db.VarChar(64)
+  passwordHash    String                   @db.VarChar(128)
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
+  sessions        AuthSession[]
+  projects        LearningProject[]
+  projectSessions LearningProjectSession[]
+
+  @@index([active, role])
+}
+
+model AuthSession {
+  id          String    @id @default(uuid()) @db.Uuid
+  accountId   String    @db.Uuid
+  tokenHash   String    @unique @db.VarChar(64)
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  deviceLabel String?   @db.VarChar(120)
+  createdAt   DateTime  @default(now())
+  account     Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, expiresAt])
+  @@index([expiresAt, revokedAt])
+}
+
+model LearningProject {
+  id             String                  @id @default(uuid()) @db.Uuid
+  ownerAccountId String                  @db.Uuid
+  slug           String                  @db.VarChar(48)
+  name           String                  @db.VarChar(60)
+  blueprint      Json
+  schemaVersion  Int
+  revision       Int                     @default(1)
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  deletedAt      DateTime?
+  owner          Account                 @relation(fields: [ownerAccountId], references: [id], onDelete: Restrict)
+  session        LearningProjectSession?
+
+  @@unique([ownerAccountId, slug])
+  @@unique([id, ownerAccountId])
+  @@index([ownerAccountId, updatedAt])
+  @@index([ownerAccountId, deletedAt])
+}
+
+model LearningProjectSession {
+  id             String          @id @default(uuid()) @db.Uuid
+  ownerAccountId String          @db.Uuid
+  projectId      String          @db.Uuid
+  payload        Json
+  revision       Int             @default(1)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  owner          Account         @relation(fields: [ownerAccountId], references: [id], onDelete: Restrict)
+  project        LearningProject @relation(fields: [projectId, ownerAccountId], references: [id, ownerAccountId], onDelete: Cascade)
+
+  @@unique([ownerAccountId, projectId])
+  @@unique([projectId, ownerAccountId])
+  @@index([ownerAccountId, updatedAt])
+}

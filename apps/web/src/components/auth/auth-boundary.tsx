@@ -31,7 +31,7 @@ export function AuthBoundary({ children }: { children: React.ReactNode }) {
   // Input native hỗ trợ ref nên register là đủ, không cần Controller hay FormData.
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { username: 'owner', password: 'owner' },
+    defaultValues: { username: '', password: '' },
   });
   // Context chia sẻ người dùng cho header/sidebar mà không truyền props qua từng tầng.
   // Cookie HttpOnly do browser quản lý; React không đọc token hay giữ token trong localStorage.
@@ -65,11 +65,11 @@ export function AuthBoundary({ children }: { children: React.ReactNode }) {
       </Field>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <Button type="submit" disabled={isSubmitting} className="w-full">{isSubmitting ? 'Đang đăng nhập…' : 'Đăng nhập'}</Button>
-      <p className="text-xs leading-relaxed text-muted-foreground">Tài khoản demo: owner / owner. Dữ liệu và phiên reset khi API restart.</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">Không có tài khoản mặc định. Tạo owner development theo hướng dẫn trong README; account và phiên được lưu trong PostgreSQL.</p>
     </form>
     <LearningInfo title="Đăng nhập và cookie" source="components/auth/auth-boundary.tsx · api/src/auth/">
       <p>useEffect kiểm tra phiên khi AuthBoundary được gắn và dọn listener khi gỡ. useState giữ người dùng và lỗi API; React Hook Form giữ lỗi từng trường và isSubmitting trong lúc chờ đăng nhập. register nối input native với form, zodResolver kiểm tra schema trước khi gọi API.</p>
-      <p>Server băm mật khẩu bằng scrypt, tạo token ngẫu nhiên và đặt cookie HttpOnly 8 giờ. Browser gửi cookie cùng request; JavaScript không đọc token được.</p>
+      <p>Server tra account bền vững trong PostgreSQL, băm mật khẩu bằng scrypt và lưu SHA-256 của token session (không lưu raw token). Cookie HttpOnly có thời hạn 8 giờ; session vẫn hợp lệ qua API restart cho tới khi hết hạn hoặc bị thu hồi.</p>
       <pre className="overflow-x-auto rounded-lg bg-background p-3 text-xs"><code>{`const form = useForm({ resolver: zodResolver(loginSchema) });
 // Input: {...form.register('username')}
 // Form: onSubmit={form.handleSubmit(login)}

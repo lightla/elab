@@ -51,15 +51,20 @@ Code cafe ở `src/app/sample/` và `src/components/sample/`. Root layout Moka v
 ```bash
 pnpm --filter web lint
 pnpm --filter web build
-node scripts/check-learning-content.mjs
+pnpm check:learning
+pnpm test:e2e
 ```
 
-Kiểm tra browser: public home; form sai/đúng và reset; bộ đếm reducer; timer cleanup; routing layout giữ state; CRUD thật và HTTP 503; auth và sample. Build/lint không thay kiểm tra tương tác.
+Kiểm tra browser: public home; form sai/đúng và reset; bộ đếm reducer; timer cleanup; routing layout giữ state; CRUD thật và HTTP 503; auth và sample. Project Studio có Playwright E2E desktop + mobile cho idea→Blueprint→ZIP→milestone→lesson→resume, invalid input/import, quota failure, keyboard labels và viewport overflow; xem [hướng dẫn Project Studio](project-studio.md). Build/lint không thay kiểm tra tương tác.
 
 Production build dùng `next build --webpack` tạm thời vì Next/Turbopack hiện lỗi CJS require ESM `magic-string` trong Tailwind CSS pipeline; webpack build đã được xác minh PASS. Có thể thử lại Turbopack khi dependency interop được cập nhật.
+
+## Project Studio
+
+`/studio` chuyển ý tưởng thành Blueprint v2 và starter ZIP bằng template an toàn; xem [Project Studio](project-studio.md) để biết luồng, local-first persistence, opt-in account sync, conflict handling, backup/restore và browser E2E. Blueprint hiện là deterministic, chưa gọi AI; generator không chạy command và không ghi trực tiếp vào repo người học.
 
 ## Learning Map
 
 `src/lib/learning-map.ts` tổ chức 52 bài theo vùng kiến thức và mục tiêu thực hành, khai báo prerequisite tối thiểu cùng bài cốt lõi/tùy chọn cho từng goal. Xem [bản đồ kiến thức](learning-map.md). Người học không cần hoàn thành mọi bài trước khi bắt đầu project; lộ trình chỉ mở phần cần cho milestone hiện tại.
 
-Home dùng `LearningDashboard` để chọn goal, xem bước kế tiếp và thu gọn catalog mặc định. Tiến độ v1 lưu trong localStorage trên trình duyệt hiện tại; chưa đồng bộ account/thiết bị. Lesson page hiển thị mục tiêu, prerequisite, demo, phần giải thích/code mở khi cần, thực hành, tự kiểm tra và nút đánh dấu hoàn thành. Dashboard tự cập nhật khi hoàn thành bài. [Build with Moka](guided-project.md) tạo roadmap theo milestone cho project mới; mỗi chặng có checklist, bài học liên quan và tiêu chí xác minh. Từ milestone mở đúng lesson kèm context quay lại; từ lesson có mục “Dùng kiến thức này trong project nào?” để mở đúng milestone.
+Home dùng `LearningDashboard` để chọn goal, xem bước kế tiếp và thu gọn catalog mặc định. Tiến độ học chung v1 vẫn lưu trong localStorage trên trình duyệt hiện tại; project Blueprint/session có thể được đồng bộ opt-in tại Project Studio. Lesson page hiển thị mục tiêu, prerequisite, demo, phần giải thích/code mở khi cần, thực hành, tự kiểm tra và nút đánh dấu hoàn thành. Dashboard tự cập nhật khi hoàn thành bài. [Build with Moka](guided-project.md) tạo roadmap theo milestone cho project mới; mỗi chặng có checklist, bài học liên quan và tiêu chí xác minh. Từ milestone mở đúng lesson kèm context quay lại; từ lesson có mục “Dùng kiến thức này trong project nào?” để mở đúng milestone.

@@ -15,6 +15,7 @@ require.extensions['.ts'] = (module, filename) => {
 const { learningGoals } = require('../apps/web/src/lib/learning-map.ts');
 const { lessons } = require('../apps/web/src/lib/lessons.ts');
 const { projectPaths } = require('../apps/web/src/lib/project-paths.ts');
+const { buildProjectExecutionGuide } = require('../apps/web/src/lib/project-execution-guide.ts');
 const knownGoals = new Set(learningGoals.map((goal) => goal.id));
 const knownLessons = new Set(lessons.map((lesson) => lesson.slug));
 const pathErrors = [];
@@ -34,6 +35,21 @@ for (const path of projectPaths) {
 if (pathErrors.length) {
   console.error(pathErrors.join('\n'));
   process.exit(1);
+}
+
+for (const path of projectPaths) {
+  const guide = buildProjectExecutionGuide(path, []);
+  assert.equal(guide.length, path.milestones.length);
+  for (const step of guide) {
+    assert.ok(step.instructions.length >= 3, `${path.goalId}/${step.id}: missing instructions`);
+    assert.ok(step.actions.length > 0, `${path.goalId}/${step.id}: missing actions`);
+    assert.ok(step.filePaths.length > 0, `${path.goalId}/${step.id}: missing file references`);
+    assert.ok(step.codeDiff.includes('+'), `${path.goalId}/${step.id}: missing code diff`);
+    assert.ok(step.verifyCommand.startsWith('pnpm --filter '), `${path.goalId}/${step.id}: missing verify command`);
+    assert.ok(step.expectedResult.length >= 2, `${path.goalId}/${step.id}: missing expected result`);
+    assert.ok(step.nextStep.length > 10, `${path.goalId}/${step.id}: missing next step`);
+    assert.ok(step.pitfalls.length > 0, `${path.goalId}/${step.id}: missing troubleshooting`);
+  }
 }
 
 const values = new Map();

@@ -19,7 +19,6 @@ agent/
 
 - **Task**: mô tả bài toán cần giải quyết, mục tiêu học tập, các bước thực hiện và điều kiện hoàn thành.
 - **Artifact**: tài liệu/đầu ra cụ thể giúp giải quyết hoặc xác nhận task. Ví dụ: quyết định kiến trúc, sơ đồ luồng, checklist kiểm thử.
-- **Không coi task là lệnh cho AI làm hết**: task là hướng dẫn để người học và AI cùng làm. Mỗi bước cần giải thích trước khi thực hiện.
 
 ## Quy tắc làm việc
 
@@ -40,8 +39,6 @@ Khi làm frontend, đọc `apps/web/docs/README.md`. Quy tắc màu của ứng 
 
 Nội dung học chỉ giữ giải pháp/công cụ trung tính; không đưa tên hệ thống, đường dẫn nội bộ hoặc báo cáo provenance vào UI, dữ liệu frontend hay tài liệu. Không thêm lời thanh minh về nguồn gốc vào bài học.
 
-Mốc mới nhất: [024 — Nội dung học trung tính](tasks/024-neutral-learning-content.md) DONE. Không hiển thị hoặc lưu provenance trong nội dung học. `/workflows` giữ model in-memory 8 cases; thiết kế production và giới hạn được tách riêng.
+Project Studio đã triển khai luồng local-first từ idea → Blueprint v2/editor → previewable starter ZIP → execution guide/milestone → session resume; có account-owned API và opt-in local-to-cloud sync cùng backup import/export. Evidence nền tảng ở [041](artifacts/041-project-studio-acceptance-report.md)–[046](artifacts/046-local-cloud-sync.md). Acceptance report mới nhất [047](artifacts/047-project-studio-full-acceptance.md) ghi rõ kết quả chạy lại ngày 2026-12-18: các deterministic checks và diff/syntax checks PASS, nhưng full build/lint/typecheck/browser/API/DB matrix chưa thể chạy trong runtime hiện tại do Node.js 20.11.0 (<22.12.0), pnpm và workspace executables không có. Không coi các kết quả lịch sử ở 041–046 là lần chạy mới.
 
-Task dùng các trạng thái: `TODO`, `IN_PROGRESS`, `REVIEW`, `DONE`.
-
-Task đầu tiên là [001 — Project setup](tasks/001-project-setup.md).
+Roadmap sau Task 8: P0 khôi phục reproducible release gates trên supported Node/pnpm và chạy clean-room generated-starter matrix + DB staging tests; P1 hoàn thiện vận hành (distributed throttling, retention/cleanup, backup/restore, multi-device soak); P2 automated milestone runner an toàn, field-level merge và accessibility audit. Chi tiết và giới hạn xem artifact 047.

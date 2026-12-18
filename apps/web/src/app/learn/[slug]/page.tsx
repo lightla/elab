@@ -15,12 +15,12 @@ export function generateStaticParams() { return lessons.map(({ slug }) => ({ slu
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; return { title: getLesson(slug)?.title ?? 'Không tìm thấy bài' };
 }
-export default function LessonPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ fromGoal?: string; step?: string }> }) {
+export default function LessonPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ fromGoal?: string; step?: string; projectId?: string }> }) {
   return <Suspense fallback={<div role="status" className="rounded-xl border bg-card p-8">Đang mở bài học…</div>}><LessonContent params={params} searchParams={searchParams} /></Suspense>;
 }
 
-async function LessonContent({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ fromGoal?: string; step?: string }> }) {
-  const [{ slug }, { fromGoal, step }] = await Promise.all([params, searchParams]);
+async function LessonContent({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ fromGoal?: string; step?: string; projectId?: string }> }) {
+  const [{ slug }, { fromGoal, step, projectId }] = await Promise.all([params, searchParams]);
   const lesson = getLesson(slug);
   if (!lesson) notFound();
 
@@ -47,7 +47,7 @@ async function LessonContent({ params, searchParams }: { params: Promise<{ slug:
       </header>
 
       {returnMilestone && returnPath && (
-        <Link href={`/build?goal=${returnPath.goalId}&step=${returnMilestone.id}#milestone-${returnMilestone.id}`} className="flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm font-medium text-primary">
+        <Link href={`/build?goal=${returnPath.goalId}&projectId=${encodeURIComponent(projectId ?? '')}&step=${returnMilestone.id}#milestone-${returnMilestone.id}`} className="flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm font-medium text-primary">
           <ArrowLeft size={15} /> Quay lại chặng “{returnMilestone.title}” trong project “{returnPath.title}”
         </Link>
       )}
@@ -57,7 +57,7 @@ async function LessonContent({ params, searchParams }: { params: Promise<{ slug:
           <summary className="cursor-pointer text-sm font-semibold">Dùng kiến thức này trong project nào?</summary>
           <div className="mt-3 space-y-2">
             {projectApplications.map((application) => (
-              <Link key={`${application.goalId}-${application.milestone.id}`} href={`/build?goal=${application.goalId}&step=${application.milestone.id}#milestone-${application.milestone.id}`} className="flex items-center justify-between gap-3 rounded-lg border p-3 text-sm hover:bg-muted">
+              <Link key={`${application.goalId}-${application.milestone.id}`} href={`/build?goal=${application.goalId}&projectId=${encodeURIComponent(projectId ?? '')}&step=${application.milestone.id}#milestone-${application.milestone.id}`} className="flex items-center justify-between gap-3 rounded-lg border p-3 text-sm hover:bg-muted">
                 <span><span className="block font-medium">{application.milestone.title}</span><span className="mt-1 block text-xs text-muted-foreground">{application.goalTitle}</span></span>
                 <ArrowRight size={15} className="shrink-0 text-primary" />
               </Link>
@@ -118,7 +118,7 @@ async function LessonContent({ params, searchParams }: { params: Promise<{ slug:
         </details>
       </section>
 
-      <LessonCompletion slug={slug} />
+      <LessonCompletion slug={slug} projectId={projectId} />
 
       <nav aria-label="Bài học trước và tiếp theo" className="flex flex-wrap items-center justify-between gap-4 border-t pt-5 text-sm">
         {index > 0 ? <Link href={`/learn/${lessons[index - 1].slug}`} className="inline-flex items-center gap-2 text-primary underline"><ArrowLeft size={15} /> {lessons[index - 1].title}</Link> : <span />}

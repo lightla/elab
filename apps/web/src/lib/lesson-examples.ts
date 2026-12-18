@@ -259,7 +259,7 @@ type Note = components['schemas']['NoteDto'];
 const notes = await api<Note[]>('/lab/notes');`, explanation: 'Script xuất schema từ Nest và sinh .d.ts. Không tự sửa generated file; sửa DTO và generate lại. Kiểu tĩnh không thay runtime validation và cũng không tự tạo fetch client.' },
   ],
   auth: [
-    { title: '1. Server đặt cookie phiên', code: `const { token, user } = auth.login(username, password, ip);
+    { title: '1. Server đặt cookie phiên', code: `const { token, user } = await auth.login(username, password, ip);
 response.cookie('lab_session', token, {
   httpOnly: true,
   sameSite: 'lax',
@@ -267,13 +267,13 @@ response.cookie('lab_session', token, {
   path: '/',
   maxAge: 8 * 60 * 60 * 1000,
 });
-return user; // Không trả token/hash mật khẩu cho UI.`, explanation: 'Tài khoản demo owner/owner. Browser gửi cookie cùng request cùng origin; JavaScript không đọc được HttpOnly cookie. Server giữ token → user → thời hạn.' },
+return user; // Không trả token/hash mật khẩu cho UI.`, explanation: 'Account và session tồn tại trong PostgreSQL; chỉ SHA-256 token hash được lưu server-side. Browser gửi raw token qua cookie HttpOnly cùng request; JavaScript không đọc được cookie.' },
     { title: '2. Guard kiểm tra quyền trước controller', code: `@Roles('owner')
 @Get('staff')
 listStaff() { return this.auth.list(); }
 
 // Guard rút gọn:
-const user = auth.authenticate(sessionToken(request.headers.cookie));
+const user = await auth.authenticate(sessionToken(request.headers.cookie));
 if (roles && !roles.includes(user.role)) {
   throw new ForbiddenException(); // HTTP 403
 }`, explanation: 'Thiếu/sai phiên là 401, đủ phiên nhưng sai role là 403. Ẩn nút ở UI chỉ giúp trải nghiệm, không bảo vệ endpoint.' },
@@ -282,7 +282,7 @@ if (roles && !roles.includes(user.role)) {
 <p>{user.name} · {user.role}</p>
 <button onClick={logout}>Đăng xuất</button>
 
-// logout gọi POST /auth/logout; server xóa session và cookie.
+// logout gọi POST /auth/logout; server đánh dấu session revoked và xóa cookie.
 // Không cần lưu token vào localStorage.`, explanation: 'AuthBoundary cung cấp context cho cây con. Rời bài auth không khóa các bài public. Sample dùng cùng khả năng auth nhưng nằm trong folder riêng.' },
   ],
 };

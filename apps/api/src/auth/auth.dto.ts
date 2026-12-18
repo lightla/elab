@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 export class LoginInput {
-  @ApiProperty({ example: 'owner' }) username!: string;
-  @ApiProperty({ example: 'owner' }) password!: string;
+  @ApiProperty({ example: 'your-username' }) username!: string;
+  @ApiProperty({ example: 'use-a-secret-password' }) password!: string;
 }
 export class StaffInput {
   @ApiProperty() name!: string;

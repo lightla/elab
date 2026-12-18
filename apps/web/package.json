@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --port 20481",
     "build": "next build --webpack",
+    "test:e2e": "playwright test",
     "start": "next start --port 20481",
     "lint": "eslint"
   },
@@ -30,6 +31,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@playwright/test": "^1.66.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
     "openapi-typescript": "^7.13.0",

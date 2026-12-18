@@ -10,13 +10,16 @@ import { Public, Roles, sessionToken } from './access.js';
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
   @Public() @Post('auth/login')
-  login(@Body() body: LoginInput, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
-    const { token, user } = this.auth.login(body?.username, body?.password, request.ip ?? 'local');
-    response.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 8 * 60 * 60 * 1000 }); return user;
+  async login(@Body() body: LoginInput, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    const { token, user } = await this.auth.login(body?.username, body?.password, request.ip ?? 'local');
+    response.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 8 * 60 * 60 * 1000 });
+    return user;
   }
   @Get('auth/me') me(@Req() request: Request & { user: PublicAccount }) { return request.user; }
-  @Public() @Post('auth/logout') logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
-    this.auth.logout(sessionToken(request.headers.cookie)); response.clearCookie(COOKIE, { path: '/' }); return { ok: true };
+  @Public() @Post('auth/logout')
+  async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    await this.auth.logout(sessionToken(request.headers.cookie));
+    response.clearCookie(COOKIE, { path: '/' }); return { ok: true };
   }
   @Roles('owner') @Get('staff') staff() { return this.auth.list(); }
   @Roles('owner') @Post('staff') create(@Body() body: StaffInput) { return this.auth.create(body); }
